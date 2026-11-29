@@ -2692,6 +2692,15 @@ body{padding-bottom:34px}
 .cz-doc{border-radius:12px;background:var(--surface-2);padding:12px 14px;font-size:13px;line-height:1.55}
 .cz-doc ul{margin:4px 0 0;padding-left:18px}
 .cz-foot{font-size:12px;color:var(--t-cap)}
+.cz-sum{border:1px solid var(--t-line);border-radius:16px;padding:12px 16px;margin-bottom:12px;background:var(--surface)}
+.cz-sum h4{margin:0 0 8px;font-size:15px}
+.cz-sum dl{margin:0;display:grid;gap:6px}
+.cz-sum dl > div{display:grid;grid-template-columns:88px 1fr;gap:10px;align-items:baseline;padding:4px 0;border-top:1px dashed var(--t-line)}
+.cz-sum dl > div:first-child{border-top:0}
+.cz-sum dt{font-size:12.5px;color:var(--t-cap);font-weight:700}.cz-sum dd{margin:0;font-size:14px}
+.cz-notes{margin:10px 0 0;padding:10px 12px;list-style:none;border-radius:12px;background:color-mix(in srgb,var(--accent) 7%,var(--surface));font-size:13.5px}
+.cz-notes li{margin:2px 0}
+.cz-sum-f{margin:8px 0 0;font-size:12px}
 .cz-seg button small{display:block;font-weight:500;font-size:12.5px;line-height:1.35;margin-top:3px;opacity:.85}
 .cz-seg button small b{font-weight:800}
 .cz-g button{flex:1 1 0;border-radius:16px;font-size:17px;padding:12px 14px;text-align:center}
@@ -6203,6 +6212,55 @@ const FXC_TYPE = {
   fx_sell:["지급:90300", "지급:30203"], fx_buy:["수취:30401", "수취:90300"], fx_nr:["지급:30401", "지급:90400"], etc_dep:["자본:66101"], etc_net:["지급:36112", "수취:36112"]
 };
 const FXC_STOP = new Set(["해외", "외국", "지급", "송금", "거주자", "비거주자", "대금", "신고", "확인", "서류", "외화", "수령", "경우", "보내", "받은", "하는", "합니다", "하려고", "있습니다", "관련", "미화", "만불", "고객", "은행", "천불", "만불", "달러", "만원", "천만원", "억원"]);
+// ---- 서류를 발급한 거래 상대방(어떤 곳인지)과 서류 종류 — 코드 판단에 함께 반영
+//  [유형, 아이콘, 정규식, 올려 줄 코드, 가중치, 물품대금 낮춤, 판단 메모]
+const FXC_ENT = [
+  ["학교·교육기관", "🏫", /\b(universit(y|ies|[äa]t)|college|school|academy|institute\s+of\s+technology|conservatory|polytechnic|language\s+institute)\b|대학교|대학원|어학원|학교/i, ["지급:30101", "지급:37206", "지급:35905"], 5.5, true, "상대방이 학교라 물품 대금보다 등록금·유학경비로 봤습니다(거래외국환은행 지정이면 30101, 아니면 37206)."],
+  ["병원·의료기관", "🏥", /\b(hospital|clinic|medical\s+cent(er|re)|health\s*care|dental)\b|병원|의원|의료원/i, ["지급:30202", "지급:35906"], 5.5, true, "상대방이 병원이라 치료 목적 여행경비·의료비로 봤습니다."],
+  ["법률·특허 사무소", "⚖️", /law\s*(firm|office)|\battorneys?\b|patentanw|rechtsanw|\bLLP\b|solicitors?|법무법인|특허법인|특허사무소|법률사무소|변리사/i, ["지급:36004", "수취:36004"], 5, true, "상대방이 법률·특허 사무소라 법률서비스(특허 출원료 포함)로 봤습니다."],
+  ["호텔·여행사", "🏨", /\b(hotel|resort|hostel|travel\s+agen\w*)\b|호텔|리조트|여행사/i, ["지급:30203", "지급:30201", "지급:30301"], 4.5, true, "상대방이 호텔·여행사라 여행경비로 봤습니다(출장이면 30201, 관광·친지방문이면 30203)."],
+  ["항공사", "✈️", /\b(airlines?|airways)\b|항공사/i, ["지급:31201", "지급:31101"], 4.5, true, "상대방이 항공사라 물품 대금이 아니라 항공운임으로 봤습니다."],
+  ["운송·물류 회사", "🚢", /\b(logistics|forwarders?|shipping\s+(co|company|line|agency)|courier|DHL|FedEx|Maersk|CMA\s*CGM|Evergreen|COSCO|Hapag)\b|해운|물류|포워딩/i, ["지급:31102", "지급:31101", "지급:35805"], 4.5, true, "상대방이 운송·물류 회사라 물품 대금이 아니라 운임으로 봤습니다."],
+  ["보험회사", "🛡️", /\b(insurance|assurance|underwriters?|reinsurance)\b|보험회사|보험사|손해보험|생명보험/i, ["지급:32199", "지급:32101", "지급:32102"], 4.5, true, "상대방이 보험회사라 보험료로 봤습니다."],
+  ["종교단체", "⛪", /\b(church|mission(ary)?|temple|parish|diocese|monastery)\b|교회|선교|성당|사찰/i, ["지급:37221", "지급:37204"], 6.5, true, "상대방이 종교단체라 종교기관 기부금·이전거래로 봤습니다."],
+  ["비영리·국제기구", "🤝", /\b(charity|NGO|non-?profit|UNICEF|UNHCR|red\s+cross|relief\s+fund)\b|자선|구호단체|국제기구/i, ["지급:37209", "지급:37210"], 4.5, true, "상대방이 비영리단체·국제기구라 기부금으로 봤습니다."],
+  ["소프트웨어·IT 회사", "💻", /\b(software|SaaS|Microsoft|Adobe|Oracle|Salesforce|Atlassian|Amazon\s+Web\s+Services|Google\s+(Cloud|Workspace))\b/i, ["지급:35804", "지급:35801"], 4, true, "상대방이 소프트웨어·IT 회사라 컴퓨터 서비스·소프트웨어 사용료로 봤습니다."],
+  ["제조·무역 회사", "🏭", /\b(manufactur\w*|factory|trading\s+(co|company|ltd|limited)|wholesale)\b|무역상사|제조사|공장/i, ["지급:10101", "지급:10103", "수취:10101", "수취:10103"], 4, false, "상대방이 제조·무역 회사라 물품 대금일 가능성을 함께 봤습니다."],
+];
+const FXC_DOC = [
+  ["입학허가서·재학 서류", /\bI-?20\b|letter\s+of\s+(admission|acceptance)|admission\s+letter|confirmation\s+of\s+enrol\w*|\bCoE\b|certificate\s+of\s+enrol\w*|재학\s*증명|입학\s*허가/i, ["지급:30101", "지급:37206"], 6],
+  ["등록금 고지서", /tuition|statement\s+of\s+(account|fees)|fee\s+statement|semester\s+(bill|fee)|등록금\s*고지/i, ["지급:30101", "지급:37206"], 3],
+  ["상업송장(Commercial Invoice)", /commercial\s+invoice/i, null, 0],
+  ["견적송장(Proforma Invoice)", /pro-?\s*forma/i, null, 0],
+  ["청구서(Debit Note)", /debit\s+note/i, null, 0],
+  ["선하증권·운송장", /bill\s+of\s+lading|\bB\/L\b|air\s*waybill/i, null, 0],
+  ["진료비 청구서", /medical\s+bill|patient\s+statement|진료비/i, ["지급:30202"], 3],
+  ["계약서", /\bagreement\b|\bcontract\b|계약서/i, null, 0],
+  ["인보이스(청구서)", /\binvoice\b|인보이스|청구서/i, null, 0],
+  ["영수증", /\breceipt\b|영수증/i, null, 0],
+];
+// 고객 쪽(송금인·출원인·학생·청구 대상) 줄은 '상대방' 판단에서 뺌
+function fxcIssuerText(text){
+  const L = String(text || "").split(/\n/), out = [];
+  for (let i = 0; i < L.length; i++){
+    if (/^[^A-Za-z가-힣]{0,12}(applicant|bill(ed)?\s*to|sold\s*to|ship\s*to|deliver(ed)?\s*to|customer|client|payer|remitter|student(\s*name)?|attn|attention|insured|patient(\s*name)?|guest(\s*name)?|to\s*:|for\s*:|신청인|송금인|고객|학생)\b/i.test(L[i].trim())){ i++; continue; }
+    out.push(L[i]);
+  }
+  return out.join("\n");
+}
+function fxcAmountText(text){
+  const t = String(text || ""); let best = null;
+  const re = /(USD|EUR|JPY|GBP|CNY|CAD|AUD|CHF|HKD|SGD|US\$|\$|€|£|¥)[ \t]{0,40}(\d{1,3}(?:[.,\s]\d{3})*(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)/g; let m;
+  while ((m = re.exec(t))){
+    let n = m[2].replace(/\s/g, ""); if (/,\d{1,2}$/.test(n)) n = n.replace(/\./g, "").replace(",", "."); else n = n.replace(/,/g, "");
+    const v = parseFloat(n); if (!isFinite(v) || v <= 0) continue;
+    const ctx = t.slice(Math.max(0, m.index - 40), m.index), tot = /total|amount\s+due|balance|합계|총/i.test(ctx);
+    const cur = { "US$":"USD", "$":"USD", "€":"EUR", "£":"GBP", "¥":"JPY" }[m[1]] || m[1];
+    if (!best || (tot && !best.tot) || (tot === best.tot && v > best.v)) best = { v, cur, tot };
+  }
+  if (!best){ const k = t.replace(/,/g, "").match(/(\d+(?:\.\d+)?)\s*(만|천)?\s*(불|달러)/); if (k){ const v = parseFloat(k[1]) * (k[2] === "만" ? 1e4 : k[2] === "천" ? 1e3 : 1); if (v > 0) best = { v, cur:"USD", tot:false }; } }
+  return best ? `${best.cur} ${best.v.toLocaleString("en-US", { minimumFractionDigits: best.v % 1 ? 2 : 0, maximumFractionDigits: 2 })}${best.tot ? " (합계)" : ""}` : "";
+}
 function fxcDir(text, tk){
   tk = tk || "";
   if (/^out_|^fx_sell|^fx_nr/.test(tk)) return "지급";
@@ -6228,7 +6286,17 @@ function recCodes(text, t, n, fdir){
     for (const k of Object.keys(score)) if (SMALL.includes(k.split(":")[1])){ if (v > 5000 || v <= 1000) delete score[k]; }
     if (v > 1e5 && dir === "지급" && score["지급:37205"]) add("지급:37208", score["지급:37205"] * 0.6, "10만불 초과 증여는 한국은행 신고");
     if (v > 1000 && v <= 5000){ const sm = /수입|수출|무역|인보이스|물품/.test(text) ? "10901" : /여행|관광|출장|유학/.test(text) ? "30901" : "37901"; add(dir + ":" + sm, 2.2, "건당 1천~5천불"); } }
-  return Object.entries(score).filter(([k, s]) => s >= 1 && (k.startsWith("자본:") || k.startsWith(dir + ":"))).sort((a, b) => b[1] - a[1]).slice(0, n || 3).map(([k, s]) => ({ ...FXC_BY[k], key:k, score:s, why:why[k] || "" }));
+  // 서류를 발급한 거래 상대방·서류 종류
+  const iss = fxcIssuerText(text), ents = [], docs = [], notes = [];
+  for (const [ty, ic, re, keys, w, sup, note] of FXC_ENT){ const m0 = iss.match(re); if (m0){ const wd = /\s/.test(m0[0].trim()) ? m0[0].trim() : ((iss.slice(0, m0.index).match(/[^\s,;:()]*$/) || [""])[0] + (iss.slice(m0.index).match(/^[^\s,;:()]*/) || [""])[0]).replace(/^[^A-Za-z가-힣]+|[^A-Za-z가-힣]+$/g, ""); const m = [wd.length >= m0[0].trim().length && wd.length <= 40 ? wd : m0[0]]; ents.push({ ty, ic, m:m[0].trim().slice(0, 40), sup, note }); const ew = `거래 상대방이 ${ty}('${m[0].trim().slice(0, 30)}')`; keys.forEach((k, i) => { add(k, w - i * 0.6); why[k] = why[k] && !why[k].includes(ew) ? why[k] + " · " + ew : ew; }); } }
+  for (const [ty, re, keys, w] of FXC_DOC){ const m = text.match(re); if (m){ docs.push(ty); if (keys) keys.forEach((k, i) => { add(k, w - i * 0.6); const dw = `서류가 ${ty}`; why[k] = why[k] && !why[k].includes(dw) ? why[k] + " · " + dw : dw; }); } }
+  const strongTrade = /commercial\s*invoice|pro-?\s*forma|packing\s*list|\b(FOB|CIF|CFR|EXW|DAP|DDP|FCA)\b|수입\s*대금|원자재|물품\s*대금|통관/i.test(text);
+  if (ents.some(e => e.sup) && !strongTrade){ for (const k of Object.keys(score)) if (/^(지급|수취):10\d{3}$/.test(k)){ score[k] *= 0.3; }
+  }
+  ents.forEach((e, i) => e.note && notes.push((i === 0 && e.sup && !strongTrade && /invoice|인보이스/i.test(text) ? "인보이스지만 무역(물품) 대금이 아닙니다. " : "") + e.note));
+  const res = Object.entries(score).filter(([k, s]) => s >= 1 && (k.startsWith("자본:") || k.startsWith(dir + ":"))).sort((a, b) => b[1] - a[1]).slice(0, n || 3).map(([k, s]) => ({ ...FXC_BY[k], key:k, score:s, why:why[k] || "" }));
+  res.meta = { dir, ents, docs:[...new Set(docs)].slice(0, 2), amt:fxcAmountText(text), notes:[...new Set(notes)].slice(0, 3) };
+  return res;
 }
 function fxWantsCodes(q){ return /사유\s*코드|사유코드|지급\s*사유|송금\s*사유|수령\s*사유|코드\s*(번호|뭐|무엇|알려)|외환\s*통계|외환전산망/.test(q) || /(송금|환전|보내|지급|받|수령|입금)/.test(q) && /(뭘로|무엇으로|어떤\s*코드|코드)/.test(q); }
 function fxcLine(c){ return `${c.dir} ${c.c} ${c.t} — ${c.cat.replace(/^.*?> /, "")}: ${c.d}`; }
@@ -6353,7 +6421,7 @@ function fxAddCodeCard(box){
   // ---- 웹: 기기 안 글자 인식
   let tessP = null;
   const loadTess = () => tessP || (tessP = new Promise((res, rej) => { if (window.Tesseract) return res(window.Tesseract); const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"; s.onload = () => res(window.Tesseract); s.onerror = () => { tessP = null; rej(new Error("ocr")); }; document.head.append(s); }));
-  const PII_LINE = /성\s*명|이\s*름|name|예금주|주\s*소|address|전화|tel|휴대|mobile|e-?mail|이메일|생년월일|birth|주민|등록번호|여권|passport|계좌|a\/c|account|서명|signature/i;
+  const PII_LINE = /성\s*명|이\s*름|\bname\b|예금주|주\s*소|\baddress\b|전화|\b(tel|phone|fax|mobile)\b|휴대|e-?mail|이메일|생년월일|\b(date\s*of\s*)?birth|\bDOB\b|주민|등록번호|여권|\bpassport\b|계좌|\ba\/c\b|\baccount\s*(no|number|#|holder)|\bIBAN\b|\bSWIFT\b|서명|\bsignature\b|@|\bstudent\s*(id|no|number)\b|\bpatient\s*(id|no)\b/i;
   async function ocrFile(it){
     try {
       it.status = "서류 읽는 중…"; renderList();
@@ -6363,8 +6431,8 @@ function fxAddCodeCard(box){
         const T = await loadTess(); it.status = "글자 인식 중… (처음엔 30초쯤 걸릴 수 있습니다)"; renderList();
         const res = await T.recognize(p.canvas, "kor+eng"); text += (res && res.data && res.data.text) || "";
       }
-      const lines = text.split(/\n+/).map(l => l.trim()).filter(l => l && !PII_LINE.test(l));
-      it.text = maskPII(lines.join("\n")).text.slice(0, 4000); it.done = true; it.status = `읽기 완료 · ${it.text.length}자 (개인정보 줄 제외)`;
+      const lines = text.split(/\n+/).map(l => l.replace(/[ \t]{3,}/g, "  ").trim()).filter(l => l && /[A-Za-z가-힣]{2,}|\d{2,}/.test(l) && !PII_LINE.test(l));
+      it.text = maskPII(lines.join("\n")).text.slice(0, 12000); it.done = true; it.status = `읽기 완료 · ${it.text.length}자 (개인정보 줄 제외)`;
     } catch (e) { it.bad = true; it.status = e && e.message === "ocr" ? "글자 인식 도구를 불러오지 못했습니다" : "읽지 못했습니다"; }
     finally { it.file = null; renderList(); }
   }
@@ -6385,7 +6453,7 @@ ${text || "(없음)"}
 ${docNote}
 [분류표 후보 목록 — 이 목록에 있는 코드만 고르세요]
 ${codeList(dirs)}
-[참고: 키워드로 미리 고른 후보] ${cands.map(c => c.dir + " " + c.c + " " + c.t).join(" / ") || "없음"}
+[참고: 키워드로 미리 고른 후보] ${cands.map(c => c.dir + " " + c.c + " " + c.t).join(" / ") || "없음"}${cands.meta && cands.meta.ents.length ? "\n[참고: 글자로 짐작한 거래 상대방] " + cands.meta.ents.map(e => e.ty + "('" + e.m + "')").join(", ") : ""}
 
 [규칙]
 - 서류가 있으면 서류에서 송금 사유·거래 성격·금액·통화·당사자 구분(개인/법인, 거주자/비거주자)을 직접 읽고, 거래 내용과 함께 판단하세요. 둘이 다르면 서류를 우선하고 그 사실을 근거에 쓰세요.
@@ -6394,10 +6462,16 @@ ${codeList(dirs)}
 - 코드는 5자리 신코드만 쓰세요.
 - 서류가 영어·독일어 등 외국어여도 뜻을 우리말로 옮겨 판단하세요. 예: 특허·상표 출원·심사·연차료 청구서(Debit Note, Patent Attorneys, Official filing/search/examination fee)는 36004(법률서비스, 특허권출원 수수료 포함), 물품 Commercial Invoice는 수출입대금, Tuition은 유학경비. 근거(evidence)에는 서류의 외국어 표현과 우리말 뜻을 함께 쓰세요.
 - 손글씨 메모(포스트잇 등)에 송금 목적이 적혀 있으면 함께 참고하세요.
+- 서류를 발급한(돈을 받거나 보내는) 거래 상대방이 어떤 곳인지 먼저 확인하세요: 학교·교육기관, 병원, 법률·특허 사무소, 호텔·여행사, 항공사, 운송·물류 회사, 보험회사, 종교단체, 비영리·국제기구, 소프트웨어·IT 회사, 제조·무역 회사, 개인 등. 서류 머리글·로고·발행처·서명란·수취 은행 정보로 판단하고, 송금인·학생·출원인·청구 대상(Bill to) 같은 고객 쪽 정보와 구분하세요.
+- 상대방의 성격을 서류 문구와 함께 고려하세요. 예) 학교가 발급한 인보이스는 무역(물품)대금이 아니라 등록금·유학경비(30101/37206), 운송회사 인보이스는 운임, 병원 청구서는 의료비, 법률·특허 사무소 청구서는 36004.
+- 거래 구분·금액·직원이 적은 내용·상대방 성격을 종합해 판단하고, 서로 맞지 않으면 '더 확인할 점'에 쓰세요. 상대방이 개인이면 '개인'으로만 쓰고 이름은 쓰지 마세요(기관·회사 이름은 써도 됩니다).
 [출력 형식 — 이 블록 하나만 먼저, 그 뒤에 짧은 본문]
 <<코드>>
 [{"dir":"지급","code":"37205","conf":85,"reason":"근거 한두 문장(어떤 사실 때문에 분류표의 어느 항목에 해당하는지)","evidence":"서류·내용에서 확인한 사실 한 줄"}]
 <</코드>>
+<<정보>>
+{"party":"거래 상대방 유형(예: 학교·교육기관)","party_evidence":"그렇게 본 근거(예: 머리글의 대학교 이름·로고)","doc":"서류 종류(예: 등록금 고지서)","amount":"통화와 금액(예: USD 25,000)","notes":["종합 판단 메모 한 줄(예: 학교가 발급한 인보이스라 무역대금이 아님)"]}
+<</정보>>
 ## 서류에서 확인한 내용
 (서류가 있을 때만: 서류 종류·송금 사유·금액·통화를 '- ' 목록으로. 개인정보는 쓰지 말 것)
 ## 더 확인할 점
@@ -6405,15 +6479,30 @@ ${codeList(dirs)}
   function localRes(text, mode, dirs){
     const t = /^fx/.test(mode) ? { k: mode === "fxbuy" ? "fx_buy" : "fx_sell" } : null;
     const list = recCodes(text, t, 3, dirs[0]);
-    if (!list.length) return [];
+    if (!list.length){ const e = []; e.meta = list.meta; return e; }
     const top = list[0].score;
-    return list.map((c, i) => { const conf = i === 0 ? confOf(c.score) : Math.min(confOf(top) - 8 * i, Math.round(confOf(top) * c.score / top));
-      return { c, conf:Math.max(20, conf), reason:(c.why ? `${c.why === "거래유형" ? "거래 구분" : c.why} 표현이 분류표 '${c.t}' 항목에 해당합니다.` : `거래 내용의 단어가 분류표 '${c.t}' 항목 설명과 겹칩니다.`), evidence:"" }; });
+    const r = list.map((c, i) => { const conf = i === 0 ? confOf(c.score) : Math.min(confOf(top) - 8 * i, Math.round(confOf(top) * c.score / top));
+      return { c, conf:Math.max(20, conf), reason:(c.why ? `${c.why === "거래유형" ? "선택한 거래 구분" : c.why} → 분류표 '${c.t}' 항목에 해당합니다.` : `거래 내용의 단어가 분류표 '${c.t}' 항목 설명과 겹칩니다.`), evidence:"" }; });
+    r.meta = list.meta; return r;
   }
-  function render(res, extra, how){
-    const out = $c("#czOut");
-    if (!res.length){ out.innerHTML = `<div class="banner">맞는 사유코드를 찾지 못했습니다. 거래 내용 칸에 <b>무엇에 대한 돈인지</b> 한 줄로 적어 주세요(예: 유럽 특허 출원료 납부, 수입 원자재 대금, 아들 생활비). 서류의 손글씨 메모는 읽지 못합니다. <a data-lawsrc="사유코드" style="cursor:pointer;text-decoration:underline">분류표 원문 검색</a></div>`; return; }
-    out.innerHTML = `<div class="cz-res">` + res.map((r, i) => { const [ln, cl] = lvl(r.conf), c = r.c;
+  const ENT_IC = Object.fromEntries(FXC_ENT.map(e => [e[0], e[1]]));
+  function sumHTML(info){
+    if (!info) return "";
+    const mode = MODE[czMode], txt = ($c("#czText").value || "").trim(), rows = [];
+    rows.push(["거래 구분", esc(mode.s)]);
+    if (info.docs && info.docs.length) rows.push(["서류 종류", esc(info.docs.join(", "))]);
+    rows.push(["거래 상대방", info.ents && info.ents.length ? info.ents.slice(0, 2).map(e => `${ENT_IC[e.ty] || "🏢"} <b>${esc(e.ty)}</b>${e.m ? ` <span class="hint">${esc(e.m)}</span>` : ""}`).join("<br>") : `<span class="hint">서류에서 확인하지 못함 — 발행처(학교·병원·회사 등)를 거래 내용에 적으면 더 정확합니다</span>`]);
+    if (info.amt) rows.push(["금액", esc(info.amt)]);
+    rows.push(["직원 입력", txt ? esc(maskPII(txt).text.slice(0, 120)) : `<span class="hint">없음</span>`]);
+    const notes = (info.notes || []).filter(Boolean);
+    return `<section class="cz-sum" aria-label="종합해서 본 정보"><h4>🧩 종합해서 본 정보</h4><dl>${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`
+      + (notes.length ? `<ul class="cz-notes">${notes.map(n => `<li>💡 ${esc(n)}</li>`).join("")}</ul>` : "")
+      + `<p class="hint cz-sum-f">거래 상대방은 서류 머리글·발행처·수취 은행 쪽으로 판단하고, 송금인·학생·출원인처럼 고객 쪽 줄은 빼고 봅니다.</p></section>`;
+  }
+  function render(res, extra, how, info){
+    const out = $c("#czOut"); info = info || res.meta; const sum = sumHTML(info);
+    if (!res.length){ out.innerHTML = sum + `<div class="banner">맞는 사유코드를 찾지 못했습니다. 거래 내용 칸에 <b>무엇에 대한 돈인지</b> 한 줄로 적어 주세요(예: 유럽 특허 출원료 납부, 수입 원자재 대금, 아들 생활비). 서류의 손글씨 메모는 읽지 못합니다. <a data-lawsrc="사유코드" style="cursor:pointer;text-decoration:underline">분류표 원문 검색</a></div>`; return; }
+    out.innerHTML = sum + `<div class="cz-res">` + res.map((r, i) => { const [ln, cl] = lvl(r.conf), c = r.c;
       return `<article class="cz-card${i === 0 ? " top" : ""}"><div class="rk">${i + 1}순위${i === 0 ? " · 추천" : ""}</div>
         <div><span class="dr">${c.dir === "자본" ? "자본거래" : c.dir}</span><span class="cd">${c.c}</span><span class="tt">${esc(c.t)}</span></div><div class="path">${esc(c.cat)}</div>
         <div class="cz-conf ${cl}">정확도 ${r.conf}% · ${ln}<span class="cz-bar"><i style="width:${r.conf}%"></i></span></div>
@@ -6450,8 +6539,10 @@ ${codeList(dirs)}
         try { arr = JSON.parse(m ? m[1] : "[]"); } catch {}
         const res = (Array.isArray(arr) ? arr : []).map(o => { const code = String(o.code || "").replace(/\D/g, ""), d = String(o.dir || "");
           const c = FXCODES.find(x => x.c === code && x.dir === d) || FXCODES.find(x => x.c === code && dirs.includes(x.dir)); return c ? { c, conf:Math.max(5, Math.min(99, +o.conf || 50)), reason:String(o.reason || ""), evidence:String(o.evidence || "") } : null; }).filter(Boolean).slice(0, 3);
-        const body = String(ans || "").replace(/<<코드>>[\s\S]*?<<\/코드>>/, "").trim();
-        if (res.length){ render(res, body ? md(body) : "", "AI가 가린 서류 사본과 거래 내용을 함께 읽고 고른 결과입니다."); }
+        let inf = null; const mi = String(ans || "").match(/<<정보>>\s*([\s\S]*?)\s*<<\/정보>>/); try { inf = mi ? JSON.parse(mi[1]) : null; } catch {}
+        const lm = cands.meta || {}, info = { ents: inf && inf.party ? [{ ty:String(inf.party).slice(0, 30), m:String(inf.party_evidence || "").slice(0, 80) }] : (lm.ents || []), docs: inf && inf.doc ? [String(inf.doc).slice(0, 40)] : (lm.docs || []), amt: inf && inf.amount ? String(inf.amount).slice(0, 40) : (lm.amt || ""), notes: inf && Array.isArray(inf.notes) && inf.notes.length ? inf.notes.map(x => String(x).slice(0, 160)).slice(0, 3) : (lm.notes || []) };
+        const body = String(ans || "").replace(/<<코드>>[\s\S]*?<<\/코드>>/, "").replace(/<<정보>>[\s\S]*?<<\/정보>>/, "").trim();
+        if (res.length){ render(res, body ? md(body) : "", "AI가 가린 서류 사본과 거래 내용을 함께 읽고 고른 결과입니다.", info); }
         else render(localRes(all, czMode, dirs), "", "AI 응답을 읽지 못해 키워드 기준으로 고른 결과입니다.");
       } else {
         render(localRes(all, czMode, dirs), docText ? `<b>서류에서 읽은 글자로 함께 판단했습니다.</b> 사진 품질에 따라 글자를 잘못 읽을 수 있으니, 결과가 어색하면 거래 내용을 직접 적어 주세요.` : "", WEB ? "내장 엔진이 서류 글자와 거래 내용의 키워드로 고른 결과입니다(외부 AI 미사용)." : "키워드 기준으로 고른 결과입니다.");
