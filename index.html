@@ -2692,7 +2692,15 @@ body{padding-bottom:34px}
 .cz-doc{border-radius:12px;background:var(--surface-2);padding:12px 14px;font-size:13px;line-height:1.55}
 .cz-doc ul{margin:4px 0 0;padding-left:18px}
 .cz-foot{font-size:12px;color:var(--t-cap)}
-@media (max-width:768px){.cz-seg button{flex:1 1 30%;padding:10px 8px;font-size:14px}.cz-card .cd{font-size:20px}}
+.cz-seg button small{display:block;font-weight:500;font-size:12.5px;line-height:1.35;margin-top:3px;opacity:.85}
+.cz-seg button small b{font-weight:800}
+.cz-g button{flex:1 1 0;border-radius:16px;font-size:17px;padding:12px 14px;text-align:center}
+.cz-sub{margin-top:10px;padding:10px;border-radius:16px;background:var(--surface-2);border:1px dashed var(--t-line)}
+.cz-sub button{flex:1 1 0;border-radius:14px;text-align:center;padding:10px 12px}
+.cz-sub button.on{background:#fff;color:var(--accent);border:2px solid var(--accent);box-shadow:0 2px 8px rgba(0,40,120,.12)}
+[data-theme="dark"] .cz-sub button.on{background:var(--surface)}
+.cz-pick{margin:10px 2px 0;font-size:13.5px;color:var(--t-cap)}.cz-pick b{color:var(--accent)}
+@media (max-width:768px){.cz-seg button{flex:1 1 0;padding:10px 8px;font-size:14.5px}.cz-g button{font-size:16px}.cz-card .cd{font-size:20px}}
 </style>
 <style id="sheetCss"></style>
 </head>
@@ -2901,7 +2909,10 @@ body{padding-bottom:34px}
 <div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="margin:0">사유코드 찾기</h2><span class="hint">외환통계 보고항목 분류표(외환전산망 코드48, 2025) 553개 항목 기준</span></div>
 <p class="hint" style="margin-top:6px">거래 구분을 고르고, 서류를 찍거나 거래 내용을 적으면 맞는 사유코드 3개를 근거·정확도와 함께 알려 드립니다. 둘 다 넣으면 함께 판단합니다.</p>
 <div class="cz-step"><div class="cz-h"><span class="step-n">1</span><b>거래 구분</b></div>
-<div class="cz-seg" role="radiogroup" aria-label="거래 구분"><button type="button" data-czd="out" class="on" aria-pressed="true">🌏 해외 당발송금</button><button type="button" data-czd="in" aria-pressed="false">📥 해외 타발송금</button><button type="button" data-czd="fx" aria-pressed="false">💱 환전</button></div></div>
+<div class="cz-seg cz-g" role="radiogroup" aria-label="송금 또는 환전"><button type="button" data-czg="remit" class="on" aria-pressed="true">💸 송금<small>외국으로 돈을 보내거나 받아요</small></button><button type="button" data-czg="fx" aria-pressed="false">💱 환전<small>원화와 외화를 바꿔요</small></button></div>
+<div class="cz-seg cz-sub" role="radiogroup" aria-label="자세한 구분" data-for="remit"><button type="button" data-czd="out" class="on" aria-pressed="true">📤 당발<small>우리 고객이 외국으로 <b>보낼 때</b></small></button><button type="button" data-czd="in" aria-pressed="false">📥 타발<small>외국에서 우리 고객이 <b>받을 때</b></small></button></div>
+<div class="cz-seg cz-sub hidden" role="radiogroup" aria-label="자세한 구분" data-for="fx"><button type="button" data-czd="fxbuy" aria-pressed="false">💵 매입<small>은행이 외화를 <b>받을 때</b><br>(고객이 달러를 원화로 바꿈)</small></button><button type="button" data-czd="fxsell" aria-pressed="false">💴 매도<small>은행이 외화를 <b>줄 때</b><br>(고객이 원화로 달러를 삼)</small></button></div>
+<p class="cz-pick" id="czPick">선택: <b>송금 › 당발 (외국으로 보낼 때)</b></p></div>
 <div class="cz-step"><div class="cz-h"><span class="step-n">2</span><b>서류 사진</b><span class="hint">선택 · 송금신청서·인보이스·계약서 등</span></div>
 <div class="row cz-files"><label class="btn ghost sm">📷 사진 찍기<input type="file" accept="image/*" capture="environment" hidden id="czCam"></label><label class="btn ghost sm">📁 파일 올리기<input type="file" accept="image/*,application/pdf" multiple hidden id="czFile"></label></div>
 <div id="czAttWrap"><div class="att-list"></div></div>
@@ -2929,13 +2940,13 @@ body{padding-bottom:34px}
 <button type="button" data-m="home"><i aria-hidden="true">🏠</i><span>홈</span></button>
 <button type="button" data-m="ask"><i aria-hidden="true">🔍</i><span>AI 검토</span></button>
 <button type="button" data-m="chat"><i aria-hidden="true">💬</i><span>실무 Q&amp;A</span></button>
-<button type="button" data-m="forms"><i aria-hidden="true">📁</i><span>서식·한도</span></button>
+<button type="button" data-m="codes"><i aria-hidden="true">🏷️</i><span>사유코드</span></button>
 <button type="button" data-m="more"><i aria-hidden="true">⚙️</i><span>관리</span></button>
 </nav>
 <dialog class="m-sheet" id="mSheet" aria-label="관리 메뉴"><div class="m-grab"></div><p class="m-acct" id="mAcct"></p>
 <div class="m-sheet-grid">
 <button type="button" data-ms="cases"><i aria-hidden="true">📋</i>검토 내역</button>
-<button type="button" data-ms="codes"><i aria-hidden="true">🏷️</i>사유코드</button><button type="button" data-ms="src"><i aria-hidden="true">🔎</i>원문 검색</button>
+<button type="button" data-ms="forms"><i aria-hidden="true">📁</i>서식·한도</button><button type="button" data-ms="src"><i aria-hidden="true">🔎</i>원문 검색</button>
 <button type="button" data-ms="info"><i aria-hidden="true">📚</i>기준 법령</button>
 <button type="button" data-ms="calc"><i aria-hidden="true">🧮</i>한도 계산</button>
 <button type="button" data-ms="admin" class="hidden" id="mAdm"><i aria-hidden="true">👥</i>이용자 관리</button>
@@ -5307,7 +5318,7 @@ document.addEventListener("click", e => {
   showTab = function(k){ _show(k); mSync(); if (MOB.matches) window.scrollTo({ top:0, behavior:"instant" in window ? "instant" : "auto" }); };
   function cur(){ const t = TABS.find(t => !$("#tab-" + t).classList.contains("hidden")); return t || "home"; }
   function mSync(){
-    const k = cur(), grp = k === "home" || k === "ask" || k === "chat" ? k : (k === "forms" || k === "calc") ? "forms" : "more";
+    const k = cur(), grp = k === "home" || k === "ask" || k === "chat" || k === "codes" ? k : "more";
     document.querySelectorAll("#mTabbar button").forEach(b => b.classList.toggle("on", b.dataset.m === grp));
     document.querySelectorAll("[data-mseg]").forEach(b => b.classList.toggle("on", b.dataset.mseg === k));
   }
@@ -6236,13 +6247,20 @@ function fxAddCodeCard(box){
   ATT.code = [];
   let czMode = "out", czBusy = false, czOcr = {}, czSeq = 0;
   const WEB = !!window.__WEB, $c = s => document.querySelector(s);
-  const MODE = { out:{ n:"해외 당발송금", dir:"지급" }, in:{ n:"해외 타발송금", dir:"수취" }, fx:{ n:"환전", dir:null } };
+  const MODE = { out:{ n:"해외 당발송금", s:"송금 › 당발 (외국으로 보낼 때)", dir:"지급" }, in:{ n:"해외 타발송금", s:"송금 › 타발 (외국에서 받을 때)", dir:"수취" }, fxbuy:{ n:"환전 매입(은행이 고객의 외화를 사고 원화를 내줌)", s:"환전 › 매입 (은행이 외화를 받을 때)", dir:"수취" }, fxsell:{ n:"환전 매도(은행이 고객에게 외화를 팔고 원화를 받음)", s:"환전 › 매도 (은행이 외화를 줄 때)", dir:"지급" } };
   const privText = () => WEB
     ? "🔒 <b>서류는 이 기기 안에서만 읽습니다.</b> 사진 속 글자를 브라우저에서 직접 읽고(처음 한 번 글자 인식 자료를 내려받음), 서버나 AI로 보내지 않으며 저장하지도 않습니다. 이름·주민번호·계좌번호·주소·전화번호로 보이는 줄은 판단에 쓰지 않고 버립니다."
     : "🔒 <b>개인정보를 가린 사본만 AI가 읽습니다.</b> 서류를 올리면 가림 화면이 열립니다. 성명·주민등록번호·계좌번호·주소·연락처를 검게 가리고 '가림 완료'를 눌러야 판단에 씁니다. 원본은 저장하거나 보내지 않습니다.";
   $c("#czPriv").innerHTML = privText();
-  document.querySelector(".cz-seg").addEventListener("click", e => { const b = e.target.closest("[data-czd]"); if (!b) return; czMode = b.dataset.czd;
-    document.querySelectorAll("[data-czd]").forEach(x => { const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); }); });
+  const setMode = m => { czMode = m; const g = /^fx/.test(m) ? "fx" : "remit";
+    document.querySelectorAll("[data-czg]").forEach(x => { const on = x.dataset.czg === g; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); });
+    document.querySelectorAll(".cz-sub").forEach(x => x.classList.toggle("hidden", x.dataset.for !== g));
+    document.querySelectorAll("[data-czd]").forEach(x => { const on = x.dataset.czd === m; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); });
+    const p = document.getElementById("czPick"); if (p) p.innerHTML = "선택: <b>" + MODE[m].s + "</b>"; };
+  let czLast = { remit:"out", fx:"fxbuy" };
+  document.querySelector("#tab-codes").addEventListener("click", e => {
+    const g = e.target.closest("[data-czg]"); if (g){ setMode(czLast[g.dataset.czg]); return; }
+    const b = e.target.closest("[data-czd]"); if (b){ czLast[/^fx/.test(b.dataset.czd) ? "fx" : "remit"] = b.dataset.czd; setMode(b.dataset.czd); } });
   const fxDirOf = t => /원화로|원화를\s*받|외화를\s*(팔|매각|원화)|매입|팔(려|고|아)|바꿔\s*원화|남은\s*외화|외화\s*현찰.{0,10}원화/.test(t) ? "수취" : "지급";
   const confOf = s => Math.max(25, Math.min(95, Math.round(28 + s * 6.5)));
   const lvl = c => c >= 75 ? ["높음", ""] : c >= 50 ? ["보통", "mid"] : ["낮음", "low"];
@@ -6314,7 +6332,7 @@ ${codeList(dirs)}
 ## 더 확인할 점
 (코드를 확정하는 데 필요한 사실. 없으면 생략)`;
   function localRes(text, mode, dirs){
-    const t = mode === "fx" ? TYPES.find(x => x.k === (dirs[0] === "수취" ? "fx_buy" : "fx_sell")) : null;
+    const t = /^fx/.test(mode) ? { k: mode === "fxbuy" ? "fx_buy" : "fx_sell" } : null;
     const list = recCodes(text, t, 3, dirs[0]);
     if (!list.length) return [];
     const top = list[0].score;
@@ -6348,7 +6366,7 @@ ${codeList(dirs)}
     const items = WEB ? [] : ATT.code.filter(x => !x.bad && x.confirmed);
     if (!text && !docText && !items.length){ $c("#czSt").textContent = "서류를 올리거나 거래 내용을 적어 주세요."; return; }
     const all = [text, docText, items.map(x => x.text).join("\n")].join("\n");
-    const dirs = mode.dir ? [mode.dir, "자본"] : [fxDirOf(all), "자본"];
+    const dirs = [mode.dir || fxDirOf(all), "자본"];
     const cands = recCodes(all, mode.dir ? null : TYPES.find(x => x.k === (dirs[0] === "수취" ? "fx_buy" : "fx_sell")), 8, dirs[0]);
     czBusy = true; $c("#czGo").disabled = true; $c("#czSt").textContent = WEB ? "판단 중…" : "AI가 서류와 내용을 읽고 있습니다…";
     try {
