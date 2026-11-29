@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="JB 환이">
 <meta name="theme-color" content="#173f9e">
-<link rel="apple-touch-icon" href="jb_hwani_app_icon.jpg">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/jpeg" href="jb_hwani_app_icon.jpg">
 <link rel="manifest" href="manifest.webmanifest">
 <script>try{var t=localStorage.getItem("fxdesk.theme2");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
@@ -2715,6 +2715,26 @@ textarea::placeholder{word-break:keep-all}
   body{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}
   .card-h{flex-wrap:wrap;row-gap:4px}.card-h > h2,.card-h > h3{flex:0 0 auto;white-space:nowrap}.card-h > .hint{flex:1 1 100%}
 }
+
+/* ===== 홈 화면에 추가 안내 ===== */
+.inst-card{display:flex;gap:12px;align-items:center;border:1px solid color-mix(in srgb,var(--accent) 30%,var(--t-line));background:color-mix(in srgb,var(--accent) 6%,var(--surface))}
+.inst-card .ic{width:46px;height:46px;border-radius:12px;flex:0 0 auto;box-shadow:0 2px 8px rgba(0,30,90,.15);background:#fff;object-fit:cover}
+.inst-card .tx{flex:1;min-width:0}.inst-card .tx b{display:block;font-size:15px}.inst-card .tx span{font-size:12.5px;color:var(--t-cap)}
+.inst-card .bt{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.inst-card .bt .btn{white-space:nowrap;padding:8px 12px;min-height:38px}
+.inst-card .x{background:none;border:0;color:var(--t-cap);font:inherit;font-size:12.5px;cursor:pointer;padding:2px}
+#instB ol.inst-steps{list-style:none;margin:10px 0 0;padding:0;counter-reset:s}
+#instB ol.inst-steps > li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--t-line)}
+#instB ol.inst-steps > li:first-child{border-top:0}
+#instB ol.inst-steps > li::before{content:counter(s);flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
+#instB .k{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--t-line);background:var(--surface-2);border-radius:8px;padding:1px 8px;font-weight:700;white-space:nowrap}
+#instB .k svg{width:16px;height:16px}
+#instB .inst-big{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;margin:12px 0 4px;min-height:48px;font-size:16px;text-decoration:none;text-align:center}
+#instB .inst-note{font-size:13px;color:var(--t-cap);margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--surface-2)}
+#instB .inst-opt{border:1px solid var(--t-line);border-radius:14px;padding:12px 14px;margin-top:10px}
+#instB .inst-opt h4{margin:0 0 6px;font-size:15px}
+#instB .inst-url{display:flex;gap:6px;margin-top:8px}#instB .inst-url input{flex:1;min-width:0;font-size:13px}
+#instB .inst-ok{font-size:15px;padding:14px;border-radius:14px;background:color-mix(in srgb,#1e9e5a 10%,var(--surface));border:1px solid color-mix(in srgb,#1e9e5a 35%,var(--t-line))}
 </style>
 <style id="sheetCss"></style>
 </head>
@@ -2726,7 +2746,7 @@ textarea::placeholder{word-break:keep-all}
 <button class="btn" id="wlBtn" type="submit">로그인</button><p class="wl-st" id="wlSt" role="status"></p>
 <p class="wl-note">외환사업부 직원 전용입니다. 첫 로그인 후 왼쪽 아래 「비밀번호 변경」으로 꼭 바꿔 주세요.</p></form></div>
 <div class="app"><aside class="side"><div class="side-brand"><svg class="emb" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#23408f"/><path d="M11 15.5h15.5l-4-4M29 24.5H13.5l4 4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31.5" cy="9.5" r="3" fill="#f2b632"/></svg><div><b>JB 환이</b><span>외환 AI 도우미 · 외환사업부</span></div></div><nav class="tabs" aria-label="메뉴"><button data-tab="home" class="on" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>홈</span></button><button data-tab="ask" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>AI 거래 검토</span></button><button data-tab="chat" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>실무 Q&amp;A</span></button><button data-tab="cases" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span>검토 내역</span></button><button data-tab="calc" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h7"/></svg><span>한도 계산</span></button><button data-tab="forms" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>서식함</span></button><button data-tab="codes" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span>사유코드</span></button><button data-tab="src" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>원문 검색</span></button><button data-tab="info" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M19 19v2H6"/></svg><span>기준 법령</span></button><button data-tab="admin" class="hidden adm-nav" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/><path d="M18 4.5l1.5 1.5L22 3.5"/></svg><span>관리</span></button></nav><div class="side-foot"><div class="web-acct"><span id="webAcct">로그인 중…</span><span><button type="button" onclick="fxWebChangePw()">비밀번호 변경</button> <button type="button" onclick="fxWebLogout()">로그아웃</button></span></div><button class="theme-btn" type="button" id="themeBtn" aria-label="화면 밝기 전환"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span></span></button>외국환거래법령 · 외국환거래규정 제2026-110호 · 취급지침 2026.1.28 기준<br>환율: 서울외국환중개 고시</div></aside><main class="main"><div class="m-head" id="mHead"><div class="m-who"><b id="mName">로그인 중…</b><span id="mSub">외환사업부</span></div><div class="m-acts"><button type="button" class="m-ib hidden" id="mRename" aria-label="이름 변경" onclick="fxWebChangeName()"><i aria-hidden="true">✏️</i><span>이름</span></button><button type="button" class="m-ib" id="mTheme" aria-label="화면 밝기 전환"><i aria-hidden="true">🌙</i><span>테마</span></button><button type="button" class="m-ib" id="mClaude" aria-label="Claude AI 로그인·연결"><i aria-hidden="true">🤖</i><span>Claude</span></button><button type="button" class="m-ib" id="mOut" aria-label="로그아웃"><i aria-hidden="true">🚪</i><span>로그아웃</span></button></div></div><template id="mMascotTpl"><svg class="m-masc" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="mgB" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#7cc0ff"/><stop offset=".55" stop-color="#2a6fe0"/><stop offset="1" stop-color="#173f9e"/></radialGradient><radialGradient id="mgG" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fff1b8"/><stop offset=".6" stop-color="#f6bf3a"/><stop offset="1" stop-color="#d48d0c"/></radialGradient></defs><ellipse cx="60" cy="110" rx="30" ry="5" fill="#0b1b4a" opacity=".16"/><path d="M60 22v-8" stroke="#173f9e" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="11" r="8" fill="url(#mgG)"/><text x="60" y="15" text-anchor="middle" font-size="10" font-weight="800" fill="#8a5a00" font-family="sans-serif">₩</text><circle cx="60" cy="64" r="44" fill="url(#mgB)"/><ellipse cx="44" cy="40" rx="15" ry="9" fill="#fff" opacity=".35" transform="rotate(-25 44 40)"/><ellipse cx="45" cy="58" rx="8" ry="10" fill="#fff"/><ellipse cx="75" cy="58" rx="8" ry="10" fill="#fff"/><circle cx="46.5" cy="60" r="5" fill="#0d1b3e"/><circle cx="76.5" cy="60" r="5" fill="#0d1b3e"/><circle cx="48.5" cy="57.5" r="1.8" fill="#fff"/><circle cx="78.5" cy="57.5" r="1.8" fill="#fff"/><ellipse cx="34" cy="72" rx="6" ry="3.6" fill="#ff8fb1" opacity=".7"/><ellipse cx="86" cy="72" rx="6" ry="3.6" fill="#ff8fb1" opacity=".7"/><path d="M53 72q7 6 14 0" fill="none" stroke="#0d1b3e" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="92" r="11" fill="url(#mgG)"/><path d="M54.5 89.5h9l-2.4-2.4M65.5 94.5h-9l2.4 2.4" fill="none" stroke="#8a5a00" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></template><header class="topbar"><div class="tb-brand"><svg class="jb-mark" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#003087"/><path d="M14.5 12.5v13.2c0 3.1-1.7 4.8-4.4 4.8" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><path d="M21 12.5h6.6c3 0 4.9 1.6 4.9 4.1 0 2.3-1.7 3.7-4.2 3.9 3 .2 5 1.8 5 4.6 0 3-2.2 4.9-5.6 4.9H21z" fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"/><circle cx="36" cy="9" r="3" fill="#4fb3f5"/></svg><div class="tb-word"><b>JB 전북은행</b><span>외환사업부</span></div><span class="tb-app">JB 환이 · 외환 실무 대시보드</span></div><button type="button" class="tb-rename hidden" id="webRename" onclick="fxWebChangeName()">✏️ 이름 변경</button><span class="tb-user hidden" id="webUser"></span><button type="button" class="busy-pill hidden" id="busyPill" data-nav="ask" title="진행 중인 화면으로 이동"><span class="spin" aria-hidden="true"></span><b id="busyL">AI 검토 중</b><em id="busyT"></em></button><button type="button" class="tb-claude" id="claudeBtn"><span aria-hidden="true">🤖</span><b id="claudeBtnT">Claude AI 로그인 / 연결</b></button></header>
-<dialog id="claudeDlg" style="max-width:520px"><div class="d-hd"><b>Claude AI 연결</b><button class="btn ghost sm" id="claudeX" type="button">닫기</button></div><div class="d-bd" id="claudeB"></div></dialog>
+<dialog id="instDlg" style="max-width:480px" aria-label="홈 화면에 추가"><div class="d-hd"><b>📲 홈 화면에 추가</b><button class="btn ghost sm" id="instX" type="button">닫기</button></div><div class="d-bd" id="instB"></div></dialog><dialog id="claudeDlg" style="max-width:520px"><div class="d-hd"><b>Claude AI 연결</b><button class="btn ghost sm" id="claudeX" type="button">닫기</button></div><div class="d-bd" id="claudeB"></div></dialog>
 
 
 <div class="wrap single" id="tab-home">
@@ -2962,7 +2982,7 @@ textarea::placeholder{word-break:keep-all}
 <button type="button" data-ms="cases"><i aria-hidden="true">📋</i>검토 내역</button>
 <button type="button" data-ms="forms"><i aria-hidden="true">📁</i>서식·한도</button><button type="button" data-ms="src"><i aria-hidden="true">🔎</i>원문 검색</button>
 <button type="button" data-ms="info"><i aria-hidden="true">📚</i>기준 법령</button>
-<button type="button" data-ms="calc"><i aria-hidden="true">🧮</i>한도 계산</button>
+<button type="button" data-ms="calc"><i aria-hidden="true">🧮</i>한도 계산</button><button type="button" data-ms="install"><i aria-hidden="true">📲</i>홈 화면에 추가</button>
 <button type="button" data-ms="admin" class="hidden" id="mAdm"><i aria-hidden="true">👥</i>이용자 관리</button>
 <button type="button" data-ms="claude"><i aria-hidden="true">🤖</i>Claude AI 연결</button>
 <button type="button" data-ms="rename" class="hidden" id="mRenameS"><i aria-hidden="true">✏️</i>이름 변경</button><button type="button" data-ms="pw"><i aria-hidden="true">🔑</i>비밀번호 변경</button>
@@ -5405,6 +5425,7 @@ document.addEventListener("click", e => {
     else if (a === "rename") window.fxWebChangeName && fxWebChangeName();
     else if (a === "pw") window.fxWebChangePw && fxWebChangePw();
     else if (a === "logout") window.fxWebLogout && fxWebLogout();
+    else if (a === "install") window.fxInstallGuide && fxInstallGuide();
     else showTab(a);
   });
 })();
@@ -6417,6 +6438,92 @@ ${codeList(dirs)}
   const run = () => { try { fix(document.body); } catch (e) {} };
   run(); let tm = 0;
   new MutationObserver(() => { clearTimeout(tm); tm = setTimeout(run, 120); }).observe(document.body, { childList:true, subtree:true });
+})();
+
+/* ---------- 홈 화면에 추가 (앱처럼 쓰기) ---------- */
+(function(){
+  const IS_WEB = true;
+  const SITE = "https://jbb-fx-guide.vercel.app/", ART = "https://claude.ai/artifact/DDnczYEeDHT7s2JAFxYb3J";
+  const ua = navigator.userAgent || "";
+  const iOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const android = /Android/i.test(ua), samsung = /SamsungBrowser/i.test(ua);
+  const inApp = /KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp|BAND\/|whale.*inapp/i.test(ua);
+  const kakao = /KAKAOTALK/i.test(ua);
+  const iosOther = iOS && /CriOS|FxiOS|EdgiOS|Whale/i.test(ua);
+  const mobile = iOS || android || window.matchMedia("(max-width:768px)").matches;
+  const standalone = () => window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  let deferred = null;
+  const SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg>';
+  const ADD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
+  const DOTS = '<b style="letter-spacing:1px">⋮</b>';
+  const ICON = IS_WEB ? "icons/icon-192.png" : "";
+  const dlg = document.getElementById("instDlg"), body = document.getElementById("instB");
+  const steps = arr => '<ol class="inst-steps">' + arr.map(s => "<li><div>" + s + "</div></li>").join("") + "</ol>";
+  const DISMISS = "fxhw.install.later";
+  const later = () => { try { const t = +localStorage.getItem(DISMISS) || 0; return Date.now() - t < 30 * 864e5; } catch (e) { return false; } };
+
+  function webGuide(){
+    if (standalone()) return '<div class="inst-ok">✅ 지금 홈 화면 앱으로 열려 있습니다. 다음부터 홈 화면의 <b>JB 환이</b> 아이콘을 누르세요.</div>';
+    if (inApp){
+      const ext = kakao ? '<a class="btn inst-big" href="kakaotalk://web/openExternal?url=' + encodeURIComponent(SITE + "?install=1") + '">' + (iOS ? "Safari" : "Chrome") + '로 열기</a>' : "";
+      return '<p><b>카카오톡·네이버 같은 앱 안에서 열린 화면</b>에서는 홈 화면에 추가할 수 없습니다. 먼저 ' + (iOS ? "Safari" : "Chrome") + '에서 열어 주세요.</p>' + ext +
+        steps([ "화면 " + (iOS ? "아래" : "위") + " 오른쪽의 <span class='k'>⋯</span> 또는 <span class='k'>" + DOTS + "</span> 메뉴를 누릅니다.", "<b>다른 브라우저로 열기</b> (또는 <b>" + (iOS ? "Safari로 열기" : "기본 브라우저로 열기") + "</b>)를 누릅니다.", "열린 화면에서 이 안내를 다시 보면 됩니다." ]);
+    }
+    if (iOS){
+      return '<p>아이폰은 3번만 누르면 됩니다.</p>' + steps([
+        (iosOther ? "주소창 오른쪽의 " : "화면 맨 아래(또는 주소창 옆)의 ") + "<span class='k'>" + SHARE + " 공유</span> 버튼을 누릅니다.",
+        "목록을 위로 올려 <span class='k'>" + ADD + " 홈 화면에 추가</span>를 누릅니다. 안 보이면 맨 아래 <b>작업 편집</b>에서 켜 주세요.",
+        "오른쪽 위 <b>추가</b>를 누르면 끝! 홈 화면에 <b>JB 환이</b> 아이콘이 생깁니다." ]) +
+        '<div class="inst-note">💡 아이콘으로 열면 주소창 없이 앱처럼 넓게 보이고, 로그인도 그대로 유지됩니다.</div>';
+    }
+    let h = "";
+    if (deferred) h += '<p>버튼 하나로 바로 추가할 수 있습니다.</p><button class="btn inst-big" type="button" data-inst-go>📲 홈 화면에 추가하기</button>';
+    if (android){
+      h += (deferred ? '<p class="hint" style="margin-top:10px">버튼이 안 되면 아래처럼 해 주세요.</p>' : "") + (samsung
+        ? steps([ "화면 아래 오른쪽 <span class='k'>≡</span> 메뉴를 누릅니다.", "<span class='k'>+ 현재 페이지 추가</span>를 누릅니다.", "<b>홈 화면</b>을 고르면 끝!" ])
+        : steps([ "오른쪽 위 <span class='k'>" + DOTS + "</span> 메뉴를 누릅니다.", "<b>홈 화면에 추가</b> 또는 <b>앱 설치</b>를 누릅니다.", "<b>설치</b>(또는 <b>추가</b>)를 누르면 끝!" ]));
+      h += '<div class="inst-note">💡 홈 화면의 JB 환이 아이콘을 <b>길게 누르면</b> 사유코드·AI 검토·실무 Q&amp;A·서식·한도로 바로 갈 수 있습니다.</div>';
+    } else if (!deferred){
+      h += steps([ "크롬·엣지 주소창 오른쪽의 <span class='k'>⊕ 설치</span> 아이콘을 누릅니다. (메뉴 <span class='k'>" + DOTS + "</span> → <b>앱 설치</b>도 같습니다)", "<b>설치</b>를 누르면 바탕화면·시작 메뉴에서 앱처럼 열립니다." ]) +
+        '<div class="inst-note">휴대폰에서는 이 사이트를 휴대폰 브라우저로 열고 같은 메뉴(📲 홈 화면에 추가)를 누르세요.</div>';
+    }
+    return h;
+  }
+  function artGuide(){
+    return '<p>이 Claude 버전은 <b>Claude 안에서 열리는 화면</b>이라 이 화면 자체를 앱으로 설치할 수는 없습니다. 대신 아래 두 가지 중 하나로 홈 화면에 놓을 수 있습니다.</p>' +
+      '<div class="inst-opt"><h4>① 웹사이트 버전을 홈 화면에 (추천)</h4><p class="hint">로그인(행번) 후 같은 메뉴를 쓰고, 앱처럼 열립니다. 누르면 설치 안내가 바로 뜹니다.</p><a class="btn inst-big" href="' + SITE + '?install=1" target="_blank" rel="noopener">웹사이트 열고 홈 화면에 추가</a></div>' +
+      '<div class="inst-opt"><h4>② 이 Claude 버전 바로가기</h4><p class="hint">휴대폰 ' + (iOS ? "Safari" : "Chrome") + '에서 아래 주소를 열고 ' + (iOS ? "<span class='k'>" + SHARE + " 공유</span> → <b>홈 화면에 추가</b>" : "<span class='k'>" + DOTS + "</span> → <b>홈 화면에 추가</b>") + '를 누르세요. 그 브라우저에서 Claude에 로그인되어 있어야 합니다.</p>' +
+      '<div class="inst-url"><input class="field" readonly value="' + ART + '" aria-label="Claude 버전 주소"><button class="btn ghost" type="button" data-inst-copy>복사</button></div></div>';
+  }
+  function render(){ body.innerHTML = IS_WEB ? webGuide() : artGuide(); }
+  window.fxInstallGuide = function(){ render(); try { dlg.showModal(); } catch (e) { dlg.setAttribute("open", ""); } };
+  document.getElementById("instX").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", async e => {
+    if (e.target === dlg) { dlg.close(); return; }
+    if (e.target.closest("[data-inst-go]") && deferred){ const d = deferred; deferred = null; d.prompt(); try { const r = await d.userChoice; if (r && r.outcome === "accepted"){ body.innerHTML = '<div class="inst-ok">✅ 홈 화면에 추가했습니다. 이제 홈 화면의 <b>JB 환이</b> 아이콘으로 여세요.</div>'; hideCard(); } else render(); } catch (er) { render(); } }
+    const cp = e.target.closest("[data-inst-copy]"); if (cp){ const inp = body.querySelector(".inst-url input"); inp.select(); let ok = false; try { await navigator.clipboard.writeText(ART); ok = true; } catch (er) { try { ok = document.execCommand("copy"); } catch (er2) {} } cp.textContent = ok ? "복사됨 ✓" : "길게 눌러 복사"; }
+  });
+  // 홈 화면 안내 카드 (휴대폰, 아직 추가 안 했을 때)
+  function hideCard(){ const c = document.getElementById("instCard"); if (c) c.remove(); }
+  function showCard(){
+    if (standalone() || later() || document.getElementById("instCard")) return;
+    if (!mobile && !deferred) return;
+    const host = document.querySelector("#tab-home .m-home") || document.getElementById("tab-home"); if (!host) return;
+    const c = document.createElement("section"); c.className = "m-card inst-card"; c.id = "instCard"; c.setAttribute("aria-label", "홈 화면에 추가");
+    c.innerHTML = (ICON ? '<img class="ic" src="' + ICON + '" alt="">' : '<span class="ic" style="display:grid;place-items:center;font-size:26px">📲</span>') +
+      '<div class="tx"><b>홈 화면에 JB 환이 놓기</b><span>' + (IS_WEB ? "아이콘 한 번으로 앱처럼 바로 열어요" : "휴대폰 홈 화면에서 바로 열 수 있어요") + '</span></div>' +
+      '<div class="bt"><button class="btn sm" type="button" data-inst-open>' + (IS_WEB && deferred ? "추가하기" : "방법 보기") + '</button><button class="x" type="button" data-inst-later>나중에</button></div>';
+    host.prepend(c);
+    c.addEventListener("click", e => {
+      if (e.target.closest("[data-inst-later]")){ try { localStorage.setItem(DISMISS, String(Date.now())); } catch (er) {} hideCard(); return; }
+      if (e.target.closest("[data-inst-open]")){ if (IS_WEB && deferred && !iOS){ render(); try { dlg.showModal(); } catch (er) {} const b = body.querySelector("[data-inst-go]"); b && b.click(); } else fxInstallGuide(); }
+    });
+  }
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; const c = document.getElementById("instCard"); if (c) { const b = c.querySelector("[data-inst-open]"); if (b) b.textContent = "추가하기"; } else showCard(); });
+  window.addEventListener("appinstalled", () => { deferred = null; hideCard(); });
+  showCard();
+  // Claude 버전에서 넘어올 때(?install=1) 설치 안내 바로 열기
+  try { if (IS_WEB && /[?&]install=1/.test(location.search)){ history.replaceState(null, "", location.pathname + location.hash); setTimeout(fxInstallGuide, 600); } } catch (e) {}
 })();
 /* ---------- 화면 밝기 ---------- */
 (function(){
