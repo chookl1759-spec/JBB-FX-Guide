@@ -2701,6 +2701,20 @@ body{padding-bottom:34px}
 [data-theme="dark"] .cz-sub button.on{background:var(--surface)}
 .cz-pick{margin:10px 2px 0;font-size:13.5px;color:var(--t-cap)}.cz-pick b{color:var(--accent)}
 @media (max-width:768px){.cz-seg button{flex:1 1 0;padding:10px 8px;font-size:14.5px}.cz-g button{font-size:16px}.cz-card .cd{font-size:20px}}
+
+/* ===== 글자 줄바꿈 정리 ===== */
+body{word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty}
+h1,h2,h3,h4,h5,summary,label,small,button,.btn,.hint,.step-t,.step-h,th,td,figcaption,.chip,.pill,.badge,.fi-foot,.status,.cz-pick,.lj-row b,.tab-t,.m-sheet button,.m-tabbar span,.tabs button,[role=tab]{text-wrap:balance}
+li{text-wrap:pretty}
+span,.cl,.cl *{text-wrap:balance}
+.law-url,code,.mono{word-break:normal;overflow-wrap:anywhere}
+input,textarea{word-break:keep-all;overflow-wrap:anywhere}
+textarea::placeholder{word-break:keep-all}
+@media (max-width:768px){
+  .fx-disclaimer{position:static!important;left:auto;right:auto;bottom:auto;margin:14px 12px 0;border-radius:12px;backdrop-filter:none;-webkit-backdrop-filter:none;background:transparent;border:0;padding:4px 10px}
+  body{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}
+  .card-h{flex-wrap:wrap;row-gap:4px}.card-h > h2,.card-h > h3{flex:0 0 auto;white-space:nowrap}.card-h > .hint{flex:1 1 100%}
+}
 </style>
 <style id="sheetCss"></style>
 </head>
@@ -2906,12 +2920,12 @@ body{padding-bottom:34px}
 </section></div>
 
 <div class="wrap single hidden" id="tab-codes"><section class="panel cz">
-<div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="margin:0">사유코드 찾기</h2><span class="hint">외환통계 보고항목 분류표(외환전산망 코드48, 2025) 553개 항목 기준</span></div>
-<p class="hint" style="margin-top:6px">거래 구분을 고르고, 서류를 찍거나 거래 내용을 적으면 맞는 사유코드 3개를 근거·정확도와 함께 알려 드립니다. 둘 다 넣으면 함께 판단합니다.</p>
+<div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="margin:0">사유코드 찾기</h2><span class="hint">분류표(코드48, 2025) 553개 항목 기준</span></div>
+<p class="hint" style="margin-top:6px">거래 구분을 고르고 서류를 찍거나 내용을 적으면, 맞는 사유코드 3개를 근거·정확도와 함께 알려 드립니다.</p>
 <div class="cz-step"><div class="cz-h"><span class="step-n">1</span><b>거래 구분</b></div>
-<div class="cz-seg cz-g" role="radiogroup" aria-label="송금 또는 환전"><button type="button" data-czg="remit" class="on" aria-pressed="true">💸 송금<small>외국으로 돈을 보내거나 받아요</small></button><button type="button" data-czg="fx" aria-pressed="false">💱 환전<small>원화와 외화를 바꿔요</small></button></div>
-<div class="cz-seg cz-sub" role="radiogroup" aria-label="자세한 구분" data-for="remit"><button type="button" data-czd="out" class="on" aria-pressed="true">📤 당발<small>우리 고객이 외국으로 <b>보낼 때</b></small></button><button type="button" data-czd="in" aria-pressed="false">📥 타발<small>외국에서 우리 고객이 <b>받을 때</b></small></button></div>
-<div class="cz-seg cz-sub hidden" role="radiogroup" aria-label="자세한 구분" data-for="fx"><button type="button" data-czd="fxbuy" aria-pressed="false">💵 매입<small>은행이 외화를 <b>받을 때</b><br>(고객이 달러를 원화로 바꿈)</small></button><button type="button" data-czd="fxsell" aria-pressed="false">💴 매도<small>은행이 외화를 <b>줄 때</b><br>(고객이 원화로 달러를 삼)</small></button></div>
+<div class="cz-seg cz-g" role="radiogroup" aria-label="송금 또는 환전"><button type="button" data-czg="remit" class="on" aria-pressed="true">💸 송금<small>외국과 돈을 주고받기</small></button><button type="button" data-czg="fx" aria-pressed="false">💱 환전<small>원화 ↔ 외화 바꾸기</small></button></div>
+<div class="cz-seg cz-sub" role="radiogroup" aria-label="자세한 구분" data-for="remit"><button type="button" data-czd="out" class="on" aria-pressed="true">📤 당발<small>외국으로 <b>보낼&nbsp;때</b></small></button><button type="button" data-czd="in" aria-pressed="false">📥 타발<small>외국에서 <b>받을&nbsp;때</b></small></button></div>
+<div class="cz-seg cz-sub hidden" role="radiogroup" aria-label="자세한 구분" data-for="fx"><button type="button" data-czd="fxbuy" aria-pressed="false">💵 매입<small>은행이 외화를 <b>받을&nbsp;때</b><br>손님 달러 → 원화</small></button><button type="button" data-czd="fxsell" aria-pressed="false">💴 매도<small>은행이 외화를 <b>줄&nbsp;때</b><br>손님 원화 → 달러</small></button></div>
 <p class="cz-pick" id="czPick">선택: <b>송금 › 당발 (외국으로 보낼 때)</b></p></div>
 <div class="cz-step"><div class="cz-h"><span class="step-n">2</span><b>서류 사진</b><span class="hint">선택 · 송금신청서·인보이스·계약서 등</span></div>
 <div class="row cz-files"><label class="btn ghost sm">📷 사진 찍기<input type="file" accept="image/*" capture="environment" hidden id="czCam"></label><label class="btn ghost sm">📁 파일 올리기<input type="file" accept="image/*,application/pdf" multiple hidden id="czFile"></label></div>
@@ -6392,6 +6406,17 @@ ${codeList(dirs)}
   $c("#czGo").addEventListener("click", go);
   $c("#czText").addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter"){ e.preventDefault(); go(); } });
   $c("#czReset").addEventListener("click", () => { $c("#czText").value = ""; $c("#czOut").innerHTML = ""; $c("#czSt").textContent = ""; czOcr = {}; ATT.code = []; renderList(); });
+})();
+
+/* ---------- 줄 첫머리에 '·'가 오지 않게: 화면 안내 문구의 " · " 앞 공백을 붙임 공백으로 (검토 결과·답변·원문은 손대지 않음) ---------- */
+(function(){
+  const SKIP = "script,style,textarea,input,select,option,pre,code,#thread,#chatLog,#czOut,.lawtxt,[contenteditable]";
+  const fix = root => { const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; const todo = [];
+    while ((n = tw.nextNode())){ if (n.nodeValue.indexOf(" · ") < 0) continue; const p = n.parentElement; if (!p || p.closest(SKIP)) continue; todo.push(n); }
+    todo.forEach(t => { t.nodeValue = t.nodeValue.replace(/ · /g, "\u00a0· "); }); };
+  const run = () => { try { fix(document.body); } catch (e) {} };
+  run(); let tm = 0;
+  new MutationObserver(() => { clearTimeout(tm); tm = setTimeout(run, 120); }).observe(document.body, { childList:true, subtree:true });
 })();
 /* ---------- 화면 밝기 ---------- */
 (function(){
