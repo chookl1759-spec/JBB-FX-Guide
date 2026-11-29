@@ -2647,6 +2647,21 @@ body{padding-bottom:34px}
 
 .lj-alt{background:rgba(0,110,220,.06);border-radius:12px;padding:8px 10px;margin:6px -6px}
 .lj-alt ul{margin:4px 0 0;padding-left:18px}.lj-alt li{margin:2px 0}
+
+/* ===== AI 검토 입력 화면: 사용자 중심 배치 ===== */
+#tab-ask .party-more{display:none!important}
+#tab-ask .type-det{border:1px solid var(--t-line);border-radius:14px;background:var(--surface-2);padding:0}
+#tab-ask .type-det > summary{cursor:pointer;list-style:none;padding:12px 16px;font-weight:700;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#tab-ask .type-det > summary::-webkit-details-marker{display:none}
+#tab-ask .type-det > summary::before{content:"▸";color:var(--t-cap);transition:transform .15s}
+#tab-ask .type-det[open] > summary::before{transform:rotate(90deg)}
+#tab-ask .type-det .td-cur{font-weight:600;color:var(--accent);background:var(--surface);border:1px solid var(--t-line);border-radius:999px;padding:2px 10px;font-size:13px}
+#tab-ask .type-det .td-hint{font-weight:500;color:var(--t-cap);font-size:12.5px}
+#tab-ask .type-det > .td-body{padding:0 14px 14px}
+#tab-ask .step.rec-step .cust-row{margin-top:4px}
+#tab-ask .step.rec-step .step-h .hint{font-size:12px}
+#tab-ask .ask-actions{margin-top:14px;padding-top:14px;border-top:1px solid var(--t-line)}
+#tab-ask .ask-actions #askBtn{min-width:140px}
 </style>
 <style id="sheetCss"></style>
 </head>
@@ -3403,6 +3418,7 @@ ${AMEND.join("\n")}`;
 
 const TRIAGE = (type, q, facts) => `당신은 은행 외환 유권해석 전 단계의 사실관계 확인 담당입니다. 아래 질의를 정확히 해석하는 데 결론(신고 여부, 신고기관, 한도, 제출서류)을 바꿀 수 있는 사실관계 가운데 아직 빠진 것이 있는지 판단하세요.
 - 이미 주어진 정보는 다시 묻지 마세요. 질의만으로 결론이 나오면 need_more를 false로 하세요.
+- 입력 화면에는 수취인 국가와 송금인·수취인 관계 칸이 없습니다. 이 둘이 판정(거주성, 증여·생활비 여부, 제3자 지급, 유학·체재 여부 등)에 필요하고 질의에 드러나지 않으면 질문으로 물으세요. 필요 없으면 묻지 마세요.
 - 필요하면 최대 4개만 묻습니다. 고를 수 있는 것은 type "choice"와 짧은 선택지 2~6개(필요하면 "모름" 포함)로, 금액·건수·기간·지분율 같은 수치는 type "number"와 unit(예: "미화 달러", "원", "%", "개월")으로, 꼭 필요할 때만 type "text"로 만드세요.
 - [거래유형]이 "자동 판단"이거나 큰 분류(예: 해외 당발송금)만 정해져 있으면, 아래 목록에서 질의에 가장 알맞은 key 하나를 "type"에 넣으세요: ${triageList().map(t => t.k + "=" + t.n + "(" + t.d + ")").join(", ")}
 - 질문마다 "how"에 그 사실을 실무에서 확인하는 방법(고객에게 받을 서류, 서류에서 볼 곳, 전산 조회 화면, 고객에게 물을 말)을 1~2문장으로 쓰세요.
@@ -3540,7 +3556,7 @@ function guessType(q, list){
   let best = null, bs = 0;
   for (const t of list){
     if (!t.kw) continue; let s = 0;
-    for (const w of t.kw.split(/\s+/)) if (w.length >= 2 && !GT_STOP.has(w) && q.includes(w)) s += Math.min(w.length, 4);
+    for (const w of t.kw.split(/\s+/)) if (w.length >= 2 && !GT_STOP.has(w) && !/\d/.test(w) && q.includes(w)) s += Math.min(w.length, 4);
     if (t.k === "out_re" && !GT_RE_NEED.test(q)) s = 0;
     if (s > bs){ bs = s; best = t; }
   }
@@ -5790,7 +5806,14 @@ window.__LOCAL = true;
     },
     async json(input, opts){
       const f = first(input);
-      if (is(f, "tri")) return { need_more:false };
+      if (is(f, "tri")){
+        const all0 = txt(input), q0 = ((all0.match(/\[질의\]\s*([\s\S]*?)(?:\n\n|$)/) || [])[1] || "");
+        const big = (() => { const m = all0.replace(/,/g, "").match(/USD\s*(\d+(?:\.\d+)?)/); if (m) return +m[1] > 1e5; const k = q0.replace(/,/g, "").match(/(\d+(?:\.\d+)?)\s*만\s*(불|달러)/); return k ? +k[1] * 1e4 > 1e5 : false; })();
+        const gen = /일반\s*송금|자동\s*판단/.test(all0) && !/수입|수출|인보이스|투자|부동산|차입|대출|급여|월급|임금|이주|재외동포/.test(q0);
+        const relKnown = /관계|본인|가족|부모|자녀|아들|딸|배우자|형제|친척|거래처|현지\s*법인|지사|모회사|본사/.test(all0);
+        if (big && gen && !relKnown) return { need_more:true, questions:[{ label:"수취인은 송금인과 어떤 관계입니까?", how:"고객에게 묻고 가족관계증명서·계약서 등으로 확인합니다.", type:"choice", options:["본인", "가족·친지", "거래처", "해외 현지법인·지사", "기타", "모름"] }] };
+        return { need_more:false };
+      }
       if (is(f, "sheet")) { const s = sheetOf(txt(input)); if (s) return s; }
       throw Object.assign(new Error("local"), { code:"local_unsupported" });
     }
@@ -6119,6 +6142,45 @@ function fxAddCodeCard(box){
       return r;
     };
   }
+})();
+
+/* ---------- AI 검토 입력 화면 재구성 (질의 → 금액·당사자 → 거래유형(선택) → 기록 정보 → 검토) ---------- */
+(function(){
+  const qb = document.getElementById("qbox"); if (!qb) return;
+  const sec = qb.closest("section") || qb.closest(".panel"); if (!sec || sec.dataset.uxDone) return; sec.dataset.uxDone = "1";
+  const steps = [...sec.querySelectorAll(":scope > .step")]; if (steps.length < 3) return;
+  const sType = steps.find(s => s.querySelector("#types")), sParty = steps.find(s => s.querySelector("#amt")), sQ = steps.find(s => s.contains(qb));
+  if (!sType || !sParty || !sQ) return;
+  const head = (st, n, t, h) => { const hd = st.querySelector(".step-h"); if (hd) hd.innerHTML = `<span class="step-n">${n}</span><span class="step-t">${t}</span>${h ? `<span class="hint">${h}</span>` : ""}`; };
+  // 1) 질의
+  head(sQ, 1, "무엇을 검토할까요?", "거래 상황을 그대로 적어 주세요. 필요한 사실은 검토 중에 따로 여쭙니다");
+  // 버튼 줄·상태는 맨 아래로 분리
+  const act = document.createElement("div"); act.className = "ask-actions";
+  const btnRow = document.getElementById("askBtn") && document.getElementById("askBtn").closest(".row");
+  ["status", "prog"].forEach(id => {});
+  // 2) 금액·당사자
+  head(sParty, 2, "금액과 당사자", "아는 것만 고르세요. 모르면 비워 두셔도 됩니다");
+  const rec = sParty.querySelector(".cust-row");
+  // 3) 거래유형: 접어서 넣기 (기본 자동 판단)
+  const det = document.createElement("details"); det.className = "type-det";
+  det.innerHTML = '<summary>직접 고르기 <span class="td-cur" id="tdCur">자동 판단</span><span class="td-hint">펼쳐서 바꿀 수 있습니다</span></summary><div class="td-body"></div>';
+  const body = det.querySelector(".td-body");
+  [...sType.children].forEach(ch => { if (!ch.classList.contains("step-h")) body.append(ch); });
+  sType.querySelector(".step-h") && sType.querySelector(".step-h").remove();
+  sType.append(det);
+  // 4) 기록 정보 (지점·담당자·고객명)
+  const sRec = document.createElement("div"); sRec.className = "step rec-step";
+  sRec.innerHTML = '<div class="step-h"></div>'; if (rec) sRec.append(rec);
+  head(sRec, 4, "기록 정보 <em style=\"font-style:normal;font-weight:500;color:var(--t-cap);font-size:13px\">(선택)</em>", "검토 내역에 남길 지점·담당자·고객명입니다. 고객명은 가려서 저장하고 AI로 보내지 않습니다");
+  // 순서 재배치
+  sec.append(sQ, sParty, sType, sRec);
+  const st3 = document.createElement("div"); st3.className = "step-h"; st3.innerHTML = '<span class="step-n">3</span><span class="step-t">거래유형 <em style="font-style:normal;font-weight:500;color:var(--t-cap);font-size:13px">(선택)</em></span><span class="hint">비워 두면 질의를 읽고 자동으로 분류합니다</span>';
+  sType.prepend(st3);
+  if (btnRow){ act.append(btnRow); ["status", "prog"].forEach(id => { const e = document.getElementById(id); if (e) act.append(e); }); sec.append(act); }
+  // 선택한 유형을 접힌 제목에 표시, 자동 판단이 아니면 펼쳐 둠
+  const sync = () => { const c = document.getElementById("tdCur"); if (c && typeof curType !== "undefined" && curType) c.textContent = curType.n; };
+  try { const _rt = renderTypes; renderTypes = function(){ _rt(); sync(); }; } catch (e) {}
+  sync();
 })();
 /* ---------- 화면 밝기 ---------- */
 (function(){
