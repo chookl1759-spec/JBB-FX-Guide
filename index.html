@@ -2662,6 +2662,37 @@ body{padding-bottom:34px}
 #tab-ask .step.rec-step .step-h .hint{font-size:12px}
 #tab-ask .ask-actions{margin-top:14px;padding-top:14px;border-top:1px solid var(--t-line)}
 #tab-ask .ask-actions #askBtn{min-width:140px}
+
+/* ===== 사유코드 메뉴 ===== */
+.cz-step{margin-top:16px;padding-top:14px;border-top:1px solid var(--t-line)}
+.cz-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.cz-seg{display:flex;flex-wrap:wrap;gap:8px}
+.cz-seg button{border:1px solid var(--t-line);background:var(--surface);color:var(--t-body);border-radius:999px;padding:10px 18px;min-height:44px;font:inherit;font-weight:700;cursor:pointer}
+.cz-seg button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.cz-files{gap:8px}
+.cz-priv{font-size:12.5px;color:var(--t-cap);margin:8px 0 0;line-height:1.55}
+.cz-priv b{color:var(--t-body)}
+.cz-act{margin-top:16px;gap:8px;align-items:center}
+#czOut{margin-top:16px}
+.cz-res{display:flex;flex-direction:column;gap:10px}
+.cz-card{border:1px solid var(--t-line);border-radius:14px;padding:14px 16px;background:var(--surface)}
+.cz-card.top{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.cz-card .rk{font-size:12px;font-weight:700;color:var(--t-cap)}
+.cz-card .cd{font:800 22px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.03em;margin-right:8px}
+.cz-card .tt{font-weight:700;font-size:15px}
+.cz-card .path{font-size:12px;color:var(--t-cap);margin-top:2px}
+.cz-card .dr{display:inline-block;font-size:11.5px;font-weight:700;border-radius:6px;padding:1px 6px;margin-right:6px;background:rgba(0,80,200,.1);color:var(--accent)}
+.cz-conf{display:flex;align-items:center;gap:8px;margin:10px 0 6px;font-size:13px;font-weight:700}
+.cz-bar{flex:1;max-width:220px;height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.cz-bar i{display:block;height:100%;border-radius:99px;background:#1f9d55}
+.cz-conf.mid .cz-bar i{background:#d18b00}.cz-conf.low .cz-bar i{background:#c0392b}
+.cz-card .why{font-size:13.5px;line-height:1.55;margin:4px 0 0}
+.cz-card .ev{font-size:12.5px;color:var(--t-cap);margin-top:4px}
+.cz-card .desc{font-size:12.5px;color:var(--t-cap);margin-top:6px;line-height:1.5}
+.cz-doc{border-radius:12px;background:var(--surface-2);padding:12px 14px;font-size:13px;line-height:1.55}
+.cz-doc ul{margin:4px 0 0;padding-left:18px}
+.cz-foot{font-size:12px;color:var(--t-cap)}
+@media (max-width:768px){.cz-seg button{flex:1 1 30%;padding:10px 8px;font-size:14px}.cz-card .cd{font-size:20px}}
 </style>
 <style id="sheetCss"></style>
 </head>
@@ -2672,7 +2703,7 @@ body{padding-bottom:34px}
 <label class="fl"><span>비밀번호</span><input class="field" name="password" type="password" required autocomplete="current-password"></label>
 <button class="btn" id="wlBtn" type="submit">로그인</button><p class="wl-st" id="wlSt" role="status"></p>
 <p class="wl-note">외환사업부 직원 전용입니다. 첫 로그인 후 왼쪽 아래 「비밀번호 변경」으로 꼭 바꿔 주세요.</p></form></div>
-<div class="app"><aside class="side"><div class="side-brand"><svg class="emb" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#23408f"/><path d="M11 15.5h15.5l-4-4M29 24.5H13.5l4 4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31.5" cy="9.5" r="3" fill="#f2b632"/></svg><div><b>JB 환이</b><span>외환 AI 도우미 · 외환사업부</span></div></div><nav class="tabs" aria-label="메뉴"><button data-tab="home" class="on" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>홈</span></button><button data-tab="ask" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>AI 거래 검토</span></button><button data-tab="chat" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>실무 Q&amp;A</span></button><button data-tab="cases" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span>검토 내역</span></button><button data-tab="calc" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h7"/></svg><span>한도 계산</span></button><button data-tab="forms" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>서식함</span></button><button data-tab="src" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>원문 검색</span></button><button data-tab="info" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M19 19v2H6"/></svg><span>기준 법령</span></button><button data-tab="admin" class="hidden adm-nav" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/><path d="M18 4.5l1.5 1.5L22 3.5"/></svg><span>관리</span></button></nav><div class="side-foot"><div class="web-acct"><span id="webAcct">로그인 중…</span><span><button type="button" onclick="fxWebChangePw()">비밀번호 변경</button> <button type="button" onclick="fxWebLogout()">로그아웃</button></span></div><button class="theme-btn" type="button" id="themeBtn" aria-label="화면 밝기 전환"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span></span></button>외국환거래법령 · 외국환거래규정 제2026-110호 · 취급지침 2026.1.28 기준<br>환율: 서울외국환중개 고시</div></aside><main class="main"><div class="m-head" id="mHead"><div class="m-who"><b id="mName">로그인 중…</b><span id="mSub">외환사업부</span></div><div class="m-acts"><button type="button" class="m-ib hidden" id="mRename" aria-label="이름 변경" onclick="fxWebChangeName()"><i aria-hidden="true">✏️</i><span>이름</span></button><button type="button" class="m-ib" id="mTheme" aria-label="화면 밝기 전환"><i aria-hidden="true">🌙</i><span>테마</span></button><button type="button" class="m-ib" id="mClaude" aria-label="Claude AI 로그인·연결"><i aria-hidden="true">🤖</i><span>Claude</span></button><button type="button" class="m-ib" id="mOut" aria-label="로그아웃"><i aria-hidden="true">🚪</i><span>로그아웃</span></button></div></div><template id="mMascotTpl"><svg class="m-masc" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="mgB" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#7cc0ff"/><stop offset=".55" stop-color="#2a6fe0"/><stop offset="1" stop-color="#173f9e"/></radialGradient><radialGradient id="mgG" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fff1b8"/><stop offset=".6" stop-color="#f6bf3a"/><stop offset="1" stop-color="#d48d0c"/></radialGradient></defs><ellipse cx="60" cy="110" rx="30" ry="5" fill="#0b1b4a" opacity=".16"/><path d="M60 22v-8" stroke="#173f9e" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="11" r="8" fill="url(#mgG)"/><text x="60" y="15" text-anchor="middle" font-size="10" font-weight="800" fill="#8a5a00" font-family="sans-serif">₩</text><circle cx="60" cy="64" r="44" fill="url(#mgB)"/><ellipse cx="44" cy="40" rx="15" ry="9" fill="#fff" opacity=".35" transform="rotate(-25 44 40)"/><ellipse cx="45" cy="58" rx="8" ry="10" fill="#fff"/><ellipse cx="75" cy="58" rx="8" ry="10" fill="#fff"/><circle cx="46.5" cy="60" r="5" fill="#0d1b3e"/><circle cx="76.5" cy="60" r="5" fill="#0d1b3e"/><circle cx="48.5" cy="57.5" r="1.8" fill="#fff"/><circle cx="78.5" cy="57.5" r="1.8" fill="#fff"/><ellipse cx="34" cy="72" rx="6" ry="3.6" fill="#ff8fb1" opacity=".7"/><ellipse cx="86" cy="72" rx="6" ry="3.6" fill="#ff8fb1" opacity=".7"/><path d="M53 72q7 6 14 0" fill="none" stroke="#0d1b3e" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="92" r="11" fill="url(#mgG)"/><path d="M54.5 89.5h9l-2.4-2.4M65.5 94.5h-9l2.4 2.4" fill="none" stroke="#8a5a00" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></template><header class="topbar"><div class="tb-brand"><svg class="jb-mark" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#003087"/><path d="M14.5 12.5v13.2c0 3.1-1.7 4.8-4.4 4.8" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><path d="M21 12.5h6.6c3 0 4.9 1.6 4.9 4.1 0 2.3-1.7 3.7-4.2 3.9 3 .2 5 1.8 5 4.6 0 3-2.2 4.9-5.6 4.9H21z" fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"/><circle cx="36" cy="9" r="3" fill="#4fb3f5"/></svg><div class="tb-word"><b>JB 전북은행</b><span>외환사업부</span></div><span class="tb-app">JB 환이 · 외환 실무 대시보드</span></div><button type="button" class="tb-rename hidden" id="webRename" onclick="fxWebChangeName()">✏️ 이름 변경</button><span class="tb-user hidden" id="webUser"></span><button type="button" class="busy-pill hidden" id="busyPill" data-nav="ask" title="진행 중인 화면으로 이동"><span class="spin" aria-hidden="true"></span><b id="busyL">AI 검토 중</b><em id="busyT"></em></button><button type="button" class="tb-claude" id="claudeBtn"><span aria-hidden="true">🤖</span><b id="claudeBtnT">Claude AI 로그인 / 연결</b></button></header>
+<div class="app"><aside class="side"><div class="side-brand"><svg class="emb" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#23408f"/><path d="M11 15.5h15.5l-4-4M29 24.5H13.5l4 4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31.5" cy="9.5" r="3" fill="#f2b632"/></svg><div><b>JB 환이</b><span>외환 AI 도우미 · 외환사업부</span></div></div><nav class="tabs" aria-label="메뉴"><button data-tab="home" class="on" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>홈</span></button><button data-tab="ask" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>AI 거래 검토</span></button><button data-tab="chat" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>실무 Q&amp;A</span></button><button data-tab="cases" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span>검토 내역</span></button><button data-tab="calc" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h7"/></svg><span>한도 계산</span></button><button data-tab="forms" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>서식함</span></button><button data-tab="codes" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span>사유코드</span></button><button data-tab="src" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>원문 검색</span></button><button data-tab="info" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M19 19v2H6"/></svg><span>기준 법령</span></button><button data-tab="admin" class="hidden adm-nav" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/><path d="M18 4.5l1.5 1.5L22 3.5"/></svg><span>관리</span></button></nav><div class="side-foot"><div class="web-acct"><span id="webAcct">로그인 중…</span><span><button type="button" onclick="fxWebChangePw()">비밀번호 변경</button> <button type="button" onclick="fxWebLogout()">로그아웃</button></span></div><button class="theme-btn" type="button" id="themeBtn" aria-label="화면 밝기 전환"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span></span></button>외국환거래법령 · 외국환거래규정 제2026-110호 · 취급지침 2026.1.28 기준<br>환율: 서울외국환중개 고시</div></aside><main class="main"><div class="m-head" id="mHead"><div class="m-who"><b id="mName">로그인 중…</b><span id="mSub">외환사업부</span></div><div class="m-acts"><button type="button" class="m-ib hidden" id="mRename" aria-label="이름 변경" onclick="fxWebChangeName()"><i aria-hidden="true">✏️</i><span>이름</span></button><button type="button" class="m-ib" id="mTheme" aria-label="화면 밝기 전환"><i aria-hidden="true">🌙</i><span>테마</span></button><button type="button" class="m-ib" id="mClaude" aria-label="Claude AI 로그인·연결"><i aria-hidden="true">🤖</i><span>Claude</span></button><button type="button" class="m-ib" id="mOut" aria-label="로그아웃"><i aria-hidden="true">🚪</i><span>로그아웃</span></button></div></div><template id="mMascotTpl"><svg class="m-masc" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="mgB" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#7cc0ff"/><stop offset=".55" stop-color="#2a6fe0"/><stop offset="1" stop-color="#173f9e"/></radialGradient><radialGradient id="mgG" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fff1b8"/><stop offset=".6" stop-color="#f6bf3a"/><stop offset="1" stop-color="#d48d0c"/></radialGradient></defs><ellipse cx="60" cy="110" rx="30" ry="5" fill="#0b1b4a" opacity=".16"/><path d="M60 22v-8" stroke="#173f9e" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="11" r="8" fill="url(#mgG)"/><text x="60" y="15" text-anchor="middle" font-size="10" font-weight="800" fill="#8a5a00" font-family="sans-serif">₩</text><circle cx="60" cy="64" r="44" fill="url(#mgB)"/><ellipse cx="44" cy="40" rx="15" ry="9" fill="#fff" opacity=".35" transform="rotate(-25 44 40)"/><ellipse cx="45" cy="58" rx="8" ry="10" fill="#fff"/><ellipse cx="75" cy="58" rx="8" ry="10" fill="#fff"/><circle cx="46.5" cy="60" r="5" fill="#0d1b3e"/><circle cx="76.5" cy="60" r="5" fill="#0d1b3e"/><circle cx="48.5" cy="57.5" r="1.8" fill="#fff"/><circle cx="78.5" cy="57.5" r="1.8" fill="#fff"/><ellipse cx="34" cy="72" rx="6" ry="3.6" fill="#ff8fb1" opacity=".7"/><ellipse cx="86" cy="72" rx="6" ry="3.6" fill="#ff8fb1" opacity=".7"/><path d="M53 72q7 6 14 0" fill="none" stroke="#0d1b3e" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="92" r="11" fill="url(#mgG)"/><path d="M54.5 89.5h9l-2.4-2.4M65.5 94.5h-9l2.4 2.4" fill="none" stroke="#8a5a00" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></template><header class="topbar"><div class="tb-brand"><svg class="jb-mark" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#003087"/><path d="M14.5 12.5v13.2c0 3.1-1.7 4.8-4.4 4.8" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><path d="M21 12.5h6.6c3 0 4.9 1.6 4.9 4.1 0 2.3-1.7 3.7-4.2 3.9 3 .2 5 1.8 5 4.6 0 3-2.2 4.9-5.6 4.9H21z" fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"/><circle cx="36" cy="9" r="3" fill="#4fb3f5"/></svg><div class="tb-word"><b>JB 전북은행</b><span>외환사업부</span></div><span class="tb-app">JB 환이 · 외환 실무 대시보드</span></div><button type="button" class="tb-rename hidden" id="webRename" onclick="fxWebChangeName()">✏️ 이름 변경</button><span class="tb-user hidden" id="webUser"></span><button type="button" class="busy-pill hidden" id="busyPill" data-nav="ask" title="진행 중인 화면으로 이동"><span class="spin" aria-hidden="true"></span><b id="busyL">AI 검토 중</b><em id="busyT"></em></button><button type="button" class="tb-claude" id="claudeBtn"><span aria-hidden="true">🤖</span><b id="claudeBtnT">Claude AI 로그인 / 연결</b></button></header>
 <dialog id="claudeDlg" style="max-width:520px"><div class="d-hd"><b>Claude AI 연결</b><button class="btn ghost sm" id="claudeX" type="button">닫기</button></div><div class="d-bd" id="claudeB"></div></dialog>
 
 
@@ -2866,6 +2897,20 @@ body{padding-bottom:34px}
   <table class="ft" id="ftable"></table><div class="status" id="fstatus" role="status"></div>
 </section></div>
 
+<div class="wrap single hidden" id="tab-codes"><section class="panel cz">
+<div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="margin:0">사유코드 찾기</h2><span class="hint">외환통계 보고항목 분류표(외환전산망 코드48, 2025) 553개 항목 기준</span></div>
+<p class="hint" style="margin-top:6px">거래 구분을 고르고, 서류를 찍거나 거래 내용을 적으면 맞는 사유코드 3개를 근거·정확도와 함께 알려 드립니다. 둘 다 넣으면 함께 판단합니다.</p>
+<div class="cz-step"><div class="cz-h"><span class="step-n">1</span><b>거래 구분</b></div>
+<div class="cz-seg" role="radiogroup" aria-label="거래 구분"><button type="button" data-czd="out" class="on" aria-pressed="true">🌏 해외 당발송금</button><button type="button" data-czd="in" aria-pressed="false">📥 해외 타발송금</button><button type="button" data-czd="fx" aria-pressed="false">💱 환전</button></div></div>
+<div class="cz-step"><div class="cz-h"><span class="step-n">2</span><b>서류 사진</b><span class="hint">선택 · 송금신청서·인보이스·계약서 등</span></div>
+<div class="row cz-files"><label class="btn ghost sm">📷 사진 찍기<input type="file" accept="image/*" capture="environment" hidden id="czCam"></label><label class="btn ghost sm">📁 파일 올리기<input type="file" accept="image/*,application/pdf" multiple hidden id="czFile"></label></div>
+<div id="czAttWrap"><div class="att-list"></div></div>
+<p class="cz-priv" id="czPriv"></p></div>
+<div class="cz-step"><div class="cz-h"><span class="step-n">3</span><b>거래 내용</b><span class="hint">선택 · 고객 이름·번호는 적지 마세요</span></div>
+<textarea id="czText" class="field" rows="3" placeholder="예) 미국에 사는 아들에게 생활비 2만불 송금 / 수입 원자재 인보이스 대금 / 여행경비 달러 환전"></textarea></div>
+<div class="row cz-act"><button class="btn" id="czGo" type="button">사유코드 찾기</button><button class="btn ghost" id="czReset" type="button">새로 하기</button><span class="status" id="czSt" role="status"></span></div>
+<div id="czOut" aria-live="polite"></div>
+</section></div>
 <div class="wrap single hidden" id="tab-src"><section class="panel">
   <h2>원문 검색</h2>
   <div class="row"><select class="field" id="srcf" aria-label="조회 대상"><option value="">전체</option><option value="법">외국환거래법</option><option value="시행령">외국환거래법 시행령</option><option value="규정">외국환거래규정</option><option value="지침">외국환거래업무취급지침</option><option value="외투">외국인투자 촉진법령</option><option value="해외진출규정">금융회사등의 해외진출에 관한 규정</option><option value="해외진출세칙">금융회사등의 해외진출에 관한 규정 시행세칙</option><option value="참고">[참고자료] KOTRA 외국인투자가이드</option><option value="사유코드">[참고자료] 외환통계 사유코드 분류표</option></select><input class="field" id="srcq" placeholder="검색어 (예: 해외이주비, 제7-15조, 5만불)" style="flex:1;min-width:220px"></div>
@@ -2890,7 +2935,7 @@ body{padding-bottom:34px}
 <dialog class="m-sheet" id="mSheet" aria-label="관리 메뉴"><div class="m-grab"></div><p class="m-acct" id="mAcct"></p>
 <div class="m-sheet-grid">
 <button type="button" data-ms="cases"><i aria-hidden="true">📋</i>검토 내역</button>
-<button type="button" data-ms="src"><i aria-hidden="true">🔎</i>원문 검색</button>
+<button type="button" data-ms="codes"><i aria-hidden="true">🏷️</i>사유코드</button><button type="button" data-ms="src"><i aria-hidden="true">🔎</i>원문 검색</button>
 <button type="button" data-ms="info"><i aria-hidden="true">📚</i>기준 법령</button>
 <button type="button" data-ms="calc"><i aria-hidden="true">🧮</i>한도 계산</button>
 <button type="button" data-ms="admin" class="hidden" id="mAdm"><i aria-hidden="true">👥</i>이용자 관리</button>
@@ -3154,7 +3199,7 @@ document.addEventListener("click", e => {
 });
 
 /* ---------- 탭 ---------- */
-const TABS = ["home","ask","chat","cases","calc","forms","src","info","admin"];
+const TABS = ["home","ask","chat","cases","calc","forms","codes","src","info","admin"];
 function showTab(k){
   if (!TABS.includes(k) || (k === "admin" && !window.__owner)) k = "home";
   document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x.dataset.tab === k));
@@ -4463,7 +4508,7 @@ function attachUI(key){
   renderAtt(key);
 }
 function renderAtt(key){
-  const list = $("#askAttach .att-list"); if (!list) return;
+  const list = $((key === "code" ? "#czAttWrap" : "#askAttach") + " .att-list"); if (!list) return;
   list.innerHTML = ATT[key].map(x => `<span class="att${x.bad ? " bad" : x.confirmed ? " ok" : " need"}" title="${esc(x.name)}"><b>${esc(x.name)}</b><span class="hint">${esc(x.status)}</span>${!x.bad && x.pages.length ? `<button type="button" class="linkbtn" data-red="${x.id}">${x.confirmed ? "가림 다시 보기" : "가림 확인"}</button>` : ""}<button type="button" data-rm="${x.id}" aria-label="${esc(x.name)} 빼기">×</button></span>`).join("");
 }
 async function addFiles(key, files){
@@ -6002,9 +6047,11 @@ const FXCODES = [{"dir": "수취", "cat": "무역거래 > 수출대금 영수 > 
 const FXC_BY = {}; FXCODES.forEach(c => { FXC_BY[c.dir + ":" + c.c] = c; });
 const FXC_SYN = [
   [/생활비|가족|부모님?|자녀|아들|딸|친척|용돈|체류비\s*지원/, ["지급:37205", "수취:37205"], 7],
-  [/유학|학비|등록금|어학\s*연수|기숙사|수업료/, ["지급:30101", "지급:37206", "수취:30101"], 7],
+  [/유학|학비|등록금|어학\s*연수|기숙사|수업료/, ["지급:30101", "지급:37206", "수취:30101"], 8.5],
   [/해외\s*체재|주재원|파견\s*근무|해외\s*근무/, ["지급:30207", "지급:30208"], 5],
-  [/여행|관광|휴가|여행\s*경비/, ["지급:30203"], 7],
+  [/여행|관광|휴가|여행\s*경비/, ["지급:30203", "수취:30203"], 7],
+  [/(외국인|관광객|외국\s*여행자|내한).{0,25}(달러|외화|엔화|유로|위안|환전|원화)/, ["수취:30203", "지급:30401"], 8],
+  [/(해외\s*여행|출장).{0,20}(남은|쓰고\s*남|다녀와)|남은\s*(달러|외화|엔화|유로)/, ["수취:30401"], 6],
   [/출장|업무상|회의\s*참석/, ["지급:30201"], 4],
   [/치료|병원비?|의료|성형|건강\s*검진|입원/, ["지급:30202"], 6],
   [/이주비|해외\s*이주/, ["지급:37212"], 9],
@@ -6082,8 +6129,8 @@ function fxcDir(text, tk){
   if (/^in_|^fx_buy/.test(tk)) return "수취";
   return /받(았|을|는|은)|수령|입금|타발|들어오|영수|회수/.test(text) && !/보내|송금|지급|당발/.test(text) ? "수취" : "지급";
 }
-function recCodes(text, t, n){
-  text = String(text || ""); const tk = (t && t.k) || "", dir = fxcDir(text, tk), score = {}, why = {};
+function recCodes(text, t, n, fdir){
+  text = String(text || ""); const tk = (t && t.k) || "", dir = fdir || fxcDir(text, tk), score = {}, why = {};
   const add = (key, s, w) => { if (!FXC_BY[key]) return; const d = key.split(":")[0]; if (d !== "자본" && d !== dir) s *= 0.35; score[key] = (score[key] || 0) + s; if (w) why[key] = why[key] || w; };
   let hit = 0;
   for (const [re, keys, w] of FXC_SYN){ const m = text.match(re); if (m){ hit = Math.max(hit, w); keys.forEach((k, i) => add(k, w - i * 0.6, `'${m[0].trim()}'`)); } }
@@ -6181,6 +6228,152 @@ function fxAddCodeCard(box){
   const sync = () => { const c = document.getElementById("tdCur"); if (c && typeof curType !== "undefined" && curType) c.textContent = curType.n; };
   try { const _rt = renderTypes; renderTypes = function(){ _rt(); sync(); }; } catch (e) {}
   sync();
+})();
+
+/* ---------- 사유코드 메뉴 ---------- */
+(function(){
+  if (!document.getElementById("tab-codes")) return;
+  ATT.code = [];
+  let czMode = "out", czBusy = false, czOcr = {}, czSeq = 0;
+  const WEB = !!window.__WEB, $c = s => document.querySelector(s);
+  const MODE = { out:{ n:"해외 당발송금", dir:"지급" }, in:{ n:"해외 타발송금", dir:"수취" }, fx:{ n:"환전", dir:null } };
+  const privText = () => WEB
+    ? "🔒 <b>서류는 이 기기 안에서만 읽습니다.</b> 사진 속 글자를 브라우저에서 직접 읽고(처음 한 번 글자 인식 자료를 내려받음), 서버나 AI로 보내지 않으며 저장하지도 않습니다. 이름·주민번호·계좌번호·주소·전화번호로 보이는 줄은 판단에 쓰지 않고 버립니다."
+    : "🔒 <b>개인정보를 가린 사본만 AI가 읽습니다.</b> 서류를 올리면 가림 화면이 열립니다. 성명·주민등록번호·계좌번호·주소·연락처를 검게 가리고 '가림 완료'를 눌러야 판단에 씁니다. 원본은 저장하거나 보내지 않습니다.";
+  $c("#czPriv").innerHTML = privText();
+  document.querySelector(".cz-seg").addEventListener("click", e => { const b = e.target.closest("[data-czd]"); if (!b) return; czMode = b.dataset.czd;
+    document.querySelectorAll("[data-czd]").forEach(x => { const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); }); });
+  const fxDirOf = t => /원화로|원화를\s*받|외화를\s*(팔|매각|원화)|매입|팔(려|고|아)|바꿔\s*원화|남은\s*외화|외화\s*현찰.{0,10}원화/.test(t) ? "수취" : "지급";
+  const confOf = s => Math.max(25, Math.min(95, Math.round(28 + s * 6.5)));
+  const lvl = c => c >= 75 ? ["높음", ""] : c >= 50 ? ["보통", "mid"] : ["낮음", "low"];
+
+  // ---- 서류 목록
+  const renderList = () => {
+    const list = $c("#czAttWrap .att-list"); if (!list) return;
+    if (!WEB){ renderAtt("code"); return; }
+    list.innerHTML = Object.values(czOcr).map(x => `<span class="att${x.bad ? " bad" : x.done ? " ok" : " need"}"><b>${esc(x.name)}</b><span class="hint">${esc(x.status)}</span><button type="button" class="linkbtn" data-czrm="${x.id}">빼기</button></span>`).join("");
+  };
+  const czDecorate = () => { const list = $c("#czAttWrap .att-list"); if (!list) return;
+      ATT.code.forEach(x => { if (x.confirmed && x.kind === "img" && !x.noPii && !x.pages.some(p => p.boxes.length)){ const el = list.querySelector(`[data-red="${x.id}"]`); const sp = el && el.closest(".att"); if (sp && !sp.querySelector("[data-czok]")) sp.insertAdjacentHTML("beforeend", `<span class="hint" style="color:#c0392b">가린 곳 없음</span><button type="button" class="linkbtn" data-czok="${x.id}">개인정보 없음 확인</button>`); } });
+  };
+  if (!WEB){ const _ra = renderAtt; renderAtt = function(key){ _ra(key); if (key === "code") try { czDecorate(); } catch (e) {} }; }
+  $c("#czAttWrap").addEventListener("click", e => {
+    const rm = e.target.closest("[data-rm]"); if (rm){ ATT.code = ATT.code.filter(x => x.id !== +rm.dataset.rm); renderList(); return; }
+    const ed = e.target.closest("[data-red]"); if (ed){ openRedact("code", +ed.dataset.red); return; }
+    const ok = e.target.closest("[data-czok]"); if (ok){ const x = ATT.code.find(y => y.id === +ok.dataset.czok); if (x){ x.noPii = true; x.status = "개인정보 없음 확인"; } renderList(); return; }
+    const r2 = e.target.closest("[data-czrm]"); if (r2){ delete czOcr[r2.dataset.czrm]; renderList(); }
+  });
+  // ---- 웹: 기기 안 글자 인식
+  let tessP = null;
+  const loadTess = () => tessP || (tessP = new Promise((res, rej) => { if (window.Tesseract) return res(window.Tesseract); const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"; s.onload = () => res(window.Tesseract); s.onerror = () => { tessP = null; rej(new Error("ocr")); }; document.head.append(s); }));
+  const PII_LINE = /성\s*명|이\s*름|name|예금주|주\s*소|address|전화|tel|휴대|mobile|e-?mail|이메일|생년월일|birth|주민|등록번호|여권|passport|계좌|a\/c|account|서명|signature/i;
+  async function ocrFile(it){
+    try {
+      it.status = "서류 읽는 중…"; renderList();
+      const r = await renderFile(it.file, 3); let text = "";
+      for (const p of r.pages){
+        if (p.items && p.items.length){ text += p.items.map(t => t.str).join(" ") + "\n"; continue; }
+        const T = await loadTess(); it.status = "글자 인식 중… (처음엔 30초쯤 걸릴 수 있습니다)"; renderList();
+        const res = await T.recognize(p.canvas, "kor+eng"); text += (res && res.data && res.data.text) || "";
+      }
+      const lines = text.split(/\n+/).map(l => l.trim()).filter(l => l && !PII_LINE.test(l));
+      it.text = maskPII(lines.join("\n")).text.slice(0, 4000); it.done = true; it.status = `읽기 완료 · ${it.text.length}자 (개인정보 줄 제외)`;
+    } catch (e) { it.bad = true; it.status = e && e.message === "ocr" ? "글자 인식 도구를 불러오지 못했습니다" : "읽지 못했습니다"; }
+    finally { it.file = null; renderList(); }
+  }
+  const onFiles = files => {
+    if (!files.length) return;
+    if (WEB){ for (const f of files){ const id = "w" + (++czSeq); czOcr[id] = { id, name:f.name || "사진", file:f, status:"대기", text:"" }; ocrFile(czOcr[id]); } renderList(); }
+    else addFiles("code", files);
+  };
+  ["#czCam", "#czFile"].forEach(s => $c(s).addEventListener("change", e => { onFiles([...e.target.files]); e.target.value = ""; }));
+  renderList();
+
+  // ---- 판단
+  const codeList = dirs => FXCODES.filter(c => dirs.includes(c.dir)).map(c => `${c.dir} ${c.c} | ${c.cat.replace(/^.*?> /, "")} > ${c.t}`).join("\n");
+  const CZ_PROMPT = (mode, dirs, text, docNote, cands) => `당신은 전북은행 외환 창구의 '외환통계 사유코드' 분류 담당입니다. 한국은행 외환통계 보고항목 분류표(외환전산망 코드48, 2025)에서 이 거래에 맞는 사유코드를 고릅니다.
+[거래 구분] ${mode}${dirs.length > 1 ? " (외화 매각이면 지급, 외화 매입이면 수취)" : ""}
+[직원이 적은 거래 내용]
+${text || "(없음)"}
+${docNote}
+[분류표 후보 목록 — 이 목록에 있는 코드만 고르세요]
+${codeList(dirs)}
+[참고: 키워드로 미리 고른 후보] ${cands.map(c => c.dir + " " + c.c + " " + c.t).join(" / ") || "없음"}
+
+[규칙]
+- 서류가 있으면 서류에서 송금 사유·거래 성격·금액·통화·당사자 구분(개인/법인, 거주자/비거주자)을 직접 읽고, 거래 내용과 함께 판단하세요. 둘이 다르면 서류를 우선하고 그 사실을 근거에 쓰세요.
+- 검게 가린 곳은 개인정보입니다. 추측하지 말고, 이름·주민번호·계좌번호·주소·연락처 같은 개인정보는 답에 절대 쓰지 마세요.
+- 가장 맞는 것부터 최대 3개. 정확도(conf)는 주어진 정보로 그 코드가 맞을 가능성을 0~100 정수로, 정보가 부족하면 낮게 매기세요.
+- 코드는 5자리 신코드만 쓰세요.
+[출력 형식 — 이 블록 하나만 먼저, 그 뒤에 짧은 본문]
+<<코드>>
+[{"dir":"지급","code":"37205","conf":85,"reason":"근거 한두 문장(어떤 사실 때문에 분류표의 어느 항목에 해당하는지)","evidence":"서류·내용에서 확인한 사실 한 줄"}]
+<</코드>>
+## 서류에서 확인한 내용
+(서류가 있을 때만: 서류 종류·송금 사유·금액·통화를 '- ' 목록으로. 개인정보는 쓰지 말 것)
+## 더 확인할 점
+(코드를 확정하는 데 필요한 사실. 없으면 생략)`;
+  function localRes(text, mode, dirs){
+    const t = mode === "fx" ? TYPES.find(x => x.k === (dirs[0] === "수취" ? "fx_buy" : "fx_sell")) : null;
+    const list = recCodes(text, t, 3, dirs[0]);
+    if (!list.length) return [];
+    const top = list[0].score;
+    return list.map((c, i) => { const conf = i === 0 ? confOf(c.score) : Math.min(confOf(top) - 8 * i, Math.round(confOf(top) * c.score / top));
+      return { c, conf:Math.max(20, conf), reason:(c.why ? `${c.why === "거래유형" ? "거래 구분" : c.why} 표현이 분류표 '${c.t}' 항목에 해당합니다.` : `거래 내용의 단어가 분류표 '${c.t}' 항목 설명과 겹칩니다.`), evidence:"" }; });
+  }
+  function render(res, extra, how){
+    const out = $c("#czOut");
+    if (!res.length){ out.innerHTML = `<div class="banner">맞는 사유코드를 찾지 못했습니다. 거래 내용을 조금 더 구체적으로 적거나(예: 송금 목적, 받는 사람과의 관계) 서류를 올려 주세요. <a data-lawsrc="사유코드" style="cursor:pointer;text-decoration:underline">분류표 원문 검색</a></div>`; return; }
+    out.innerHTML = `<div class="cz-res">` + res.map((r, i) => { const [ln, cl] = lvl(r.conf), c = r.c;
+      return `<article class="cz-card${i === 0 ? " top" : ""}"><div class="rk">${i + 1}순위${i === 0 ? " · 추천" : ""}</div>
+        <div><span class="dr">${c.dir === "자본" ? "자본거래" : c.dir}</span><span class="cd">${c.c}</span><span class="tt">${esc(c.t)}</span></div><div class="path">${esc(c.cat)}</div>
+        <div class="cz-conf ${cl}">정확도 ${r.conf}% · ${ln}<span class="cz-bar"><i style="width:${r.conf}%"></i></span></div>
+        <p class="why"><b>근거</b> ${esc(r.reason)}</p>${r.evidence ? `<div class="ev">확인한 사실: ${esc(r.evidence)}</div>` : ""}
+        <div class="desc">분류표 내용: ${esc(c.d)}</div></article>`; }).join("")
+      + (extra ? `<div class="cz-doc">${extra}</div>` : "")
+      + `<div class="cz-foot">${esc(how)} 최종 코드는 증빙서류와 분류표 원문으로 확인하세요. <a data-lawsrc="사유코드" style="cursor:pointer;text-decoration:underline">분류표 원문 검색</a></div></div>`;
+  }
+  async function go(){
+    if (czBusy) return;
+    const text = maskPII(($c("#czText").value || "").trim()).text, mode = MODE[czMode];
+    let docText = "";
+    if (WEB){
+      const pend = Object.values(czOcr).filter(x => !x.done && !x.bad); if (pend.length){ $c("#czSt").textContent = "서류를 읽는 중입니다. 잠시 뒤 다시 눌러 주세요."; return; }
+      docText = Object.values(czOcr).filter(x => x.done).map(x => x.text).join("\n");
+    } else {
+      if (!attReady("code")) return;
+      const naked = ATT.code.find(x => x.confirmed && x.kind === "img" && !x.noPii && !x.pages.some(p => p.boxes.length));
+      if (naked){ $c("#czSt").textContent = "사진 서류에 가린 곳이 없습니다. 성명·주민번호·계좌번호를 가리거나, 개인정보가 없는 서류면 '개인정보 없음 확인'을 눌러 주세요."; renderList(); return; }
+    }
+    const items = WEB ? [] : ATT.code.filter(x => !x.bad && x.confirmed);
+    if (!text && !docText && !items.length){ $c("#czSt").textContent = "서류를 올리거나 거래 내용을 적어 주세요."; return; }
+    const all = [text, docText, items.map(x => x.text).join("\n")].join("\n");
+    const dirs = mode.dir ? [mode.dir, "자본"] : [fxDirOf(all), "자본"];
+    const cands = recCodes(all, mode.dir ? null : TYPES.find(x => x.k === (dirs[0] === "수취" ? "fx_buy" : "fx_sell")), 8, dirs[0]);
+    czBusy = true; $c("#czGo").disabled = true; $c("#czSt").textContent = WEB ? "판단 중…" : "AI가 서류와 내용을 읽고 있습니다…";
+    try {
+      if (!WEB && sample){
+        const ap = attPayload("code");
+        const docNote = items.length ? `[첨부 서류 ${items.length}건 — 개인정보를 가린 사본 이미지로 함께 보냄]\n` + items.map((x, i) => `${i + 1}. ${x.name}${x.text ? ": " + x.text.slice(0, 1500) : ""}`).join("\n") : "[첨부 서류 없음]";
+        const opts = { cache:false, modelTier:"default" }; if (ap.images.length) opts.images = ap.images;
+        const { text:ans } = await sample([{ role:"user", content:CZ_PROMPT(mode.n, dirs, text, docNote, cands) }], opts);
+        const m = String(ans || "").match(/<<코드>>\s*([\s\S]*?)\s*<<\/코드>>/); let arr = [];
+        try { arr = JSON.parse(m ? m[1] : "[]"); } catch {}
+        const res = (Array.isArray(arr) ? arr : []).map(o => { const code = String(o.code || "").replace(/\D/g, ""), d = String(o.dir || "");
+          const c = FXCODES.find(x => x.c === code && x.dir === d) || FXCODES.find(x => x.c === code && dirs.includes(x.dir)); return c ? { c, conf:Math.max(5, Math.min(99, +o.conf || 50)), reason:String(o.reason || ""), evidence:String(o.evidence || "") } : null; }).filter(Boolean).slice(0, 3);
+        const body = String(ans || "").replace(/<<코드>>[\s\S]*?<<\/코드>>/, "").trim();
+        if (res.length){ render(res, body ? md(body) : "", "AI가 가린 서류 사본과 거래 내용을 함께 읽고 고른 결과입니다."); }
+        else render(localRes(all, czMode, dirs), "", "AI 응답을 읽지 못해 키워드 기준으로 고른 결과입니다.");
+      } else {
+        render(localRes(all, czMode, dirs), docText ? `<b>서류에서 읽은 글자로 함께 판단했습니다.</b> 사진 품질에 따라 글자를 잘못 읽을 수 있으니, 결과가 어색하면 거래 내용을 직접 적어 주세요.` : "", WEB ? "내장 엔진이 서류 글자와 거래 내용의 키워드로 고른 결과입니다(외부 AI 미사용)." : "키워드 기준으로 고른 결과입니다.");
+      }
+      $c("#czSt").textContent = "";
+    } catch (e) { $c("#czSt").textContent = "판단하지 못했습니다. 다시 눌러 주세요."; render(localRes(all, czMode, dirs), "", "AI 연결에 실패해 키워드 기준으로 고른 결과입니다."); }
+    finally { czBusy = false; $c("#czGo").disabled = false; }
+  }
+  $c("#czGo").addEventListener("click", go);
+  $c("#czText").addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter"){ e.preventDefault(); go(); } });
+  $c("#czReset").addEventListener("click", () => { $c("#czText").value = ""; $c("#czOut").innerHTML = ""; $c("#czSt").textContent = ""; czOcr = {}; ATT.code = []; renderList(); });
 })();
 /* ---------- 화면 밝기 ---------- */
 (function(){
